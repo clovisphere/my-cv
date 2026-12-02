@@ -41,6 +41,11 @@ These content rules apply to `docs/cv.yaml`, not to other people's CVs.
 - Client work is undated, in this order: OneLynk, ChezaCash, Alice. Each has a teal "Project stack" line. Alice is client work and also open source.
 - Leave out attendee counts, the Craft Silicon internship, jokes and emojis. (Emojis are welcome in the README, not in the CV.)
 
+## Branches and releases
+- `development` is the default branch and `main` is the release branch. Both are protected on GitHub: pull request or the owner's own push to `development` only, CI (`Lint and test`) must pass, history stays linear, no force-push or deletion. `main` also needs a pull request from `development`, with no bypass.
+- Name a branch `<type>/<slug>`: a Conventional Commits type and lowercase words joined by hyphens (`feat/dark-sidebar`). Title a pull request like a commit message, and merge it with a rebase.
+- When `main` moves and CI passes, `.github/scripts/release` publishes the next version from the commits since the last tag (`!` → major, `feat` → minor, `fix`/`perf` → patch; `docs`, `chore`, `ci` and the like release nothing). Never tag or create releases by hand.
+
 ## Workflow
 1. For a change to the tool, the layout or a content rule, change the tests first and watch them fail (content rules are in `tests/integration/test_clovis.py`). A wording edit needs no new test: don't add tests that repeat `docs/cv.yaml` back.
 2. Make the change: content in `docs/cv.yaml`, design in the template.

@@ -1,4 +1,4 @@
-# Lints and tests every push to main and every pull request, with the same commands as locally.
+# Lints and tests every push to main or development, and every pull request, with the same commands as locally.
 # Runs on macOS because the CV is set in Helvetica Neue, which Linux runners don't have: a different font could
 # change the layout and fail the one-page check. On main, once everything passes, it publishes a release if the
 # commits call for one (see .github/scripts/release).
@@ -6,7 +6,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, development]
   pull_request:
 
 permissions:

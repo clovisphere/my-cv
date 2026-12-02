@@ -172,9 +172,16 @@ The browser tab of the HTML version shows your initials on a teal square.
 
 `tests/integration/test_clovis.py` holds content rules for Clovis's CV only. If you use this project for yourself, you can delete it.
 
-## 🏷️ Releases
+## 🌿 Branches and releases
 
-Every push to `main` runs [CI](.github/workflows/ci.yml): the checks, the tests, and a check that the committed `docs/cv.html` and `docs/cv.md` are what the YAML builds today. When they pass, a [release](https://github.com/clovisphere/my-cv/releases) is published if the commits call for one. Versions follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and [SemVer](https://semver.org), and the Git tag is the version:
+| Branch | Role |
+|---|---|
+| `development` | 🌱 The default branch. Pull requests land here. |
+| `main` | 🔒 Protected and released: it only moves by a pull request from `development`, once CI has passed. |
+
+Both branches are protected: no force-pushes, no deletion, linear history, and CI must pass. Work happens on a short-lived branch named `<type>/<slug>` (`feat/dark-sidebar`, `fix/date-dash`), merged into `development` with a rebase. Title the pull request like a commit message, because that title is the commit that lands.
+
+Every push to either branch, and every pull request, runs [CI](.github/workflows/ci.yml): the checks, the tests, and a check that the committed `docs/cv.html` and `docs/cv.md` are what the YAML builds today. When `main` moves and CI passes, a [release](https://github.com/clovisphere/my-cv/releases) is published if the commits call for one. Versions follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and [SemVer](https://semver.org), and the Git tag is the version:
 
 | Commit | Release |
 |---|---|
@@ -204,7 +211,7 @@ The release notes list the changes under those headings. Preview the next one wi
 | 🧪 `tests/` | Checks for the tool in three levels, `unit/`, `integration/` (real browser and files) and `e2e/` (the commands as a person runs them), and content rules for the base CV |
 | 🐍 `pyproject.toml`, `uv.lock`, `.python-version` | Python project and locked dependencies |
 | 🧰 `Makefile` | Shortcuts for the common commands |
-| 🚦 `.github/` | CI workflow, release script and Dependabot settings |
+| 🚦 `.github/` | CI workflow, release script and Dependabot settings (Dependabot targets `development`) |
 | 🎨 `STYLES.md` | Code and writing style |
 | 🤖 `AGENTS.md`, `CLAUDE.md` | Instructions for AI coding agents |
 | ⚖️ `LICENSE` | What you may reuse |
