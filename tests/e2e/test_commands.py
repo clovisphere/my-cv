@@ -13,7 +13,7 @@ from pypdf import PdfReader
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "docs" / "cv.yaml"
 # What a build of another CV must leave alone.
-TRACKED = [ROOT / "docs" / name for name in ("cv.yaml", "cv.html", "cv.pdf", "cv.md")] + [ROOT / "preview.png"]
+TRACKED = [ROOT / "docs" / name for name in ("cv.yaml", "cv.html", "cv.pdf", "cv.md", "cv.png")]
 # Settings an outer `make` passes down (`make test LEVEL=e2e` passes LEVEL), which would change the inner one.
 MAKE_SETTINGS = ["MAKEFLAGS", "MFLAGS", "MAKELEVEL", "MAKEOVERRIDES", "CV", "PREVIEW", "LEVEL", "ARGS"]
 
