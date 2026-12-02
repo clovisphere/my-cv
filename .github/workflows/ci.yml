@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # Reads .python-version; installs uv and caches its downloads.
       - uses: astral-sh/setup-uv@v6
@@ -62,7 +62,7 @@ jobs:
       cancel-in-progress: false
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # all commits and tags, to find the last release
 
