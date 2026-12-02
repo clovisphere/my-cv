@@ -44,8 +44,8 @@ These content rules apply to `docs/cv.yaml`, not to other people's CVs.
 - Leave out attendee counts, the Craft Silicon internship, jokes and emojis. (Emojis are welcome in the README, not in the CV.)
 
 ## Branches and releases
-- `development` is the default branch and `main` is the release branch. Both are protected on GitHub: pull request or the owner's own push to `development` only, CI (`Lint and test`) must pass, history stays linear, no force-push or deletion. `main` also needs a pull request from `development`, with no bypass.
-- Name a branch `<type>/<slug>`: a Conventional Commits type and lowercase words joined by hyphens (`feat/dark-sidebar`). Title a pull request like a commit message, and merge it with a rebase.
+- `development` is the default branch and `main` is the release branch. Both are protected on GitHub: pull request or the owner's own push to `development` only, CI (`Lint and test`) must pass, no force-push or deletion. `development` stays linear; `main` allows merge commits. `main` also needs a pull request from `development`, with no bypass, merged with a merge commit so the two share commits: a rebase or squash gives `main` new SHAs and the next release conflicts.
+- Name a branch `<type>/<slug>`: a Conventional Commits type and lowercase words joined by hyphens (`feat/dark-sidebar`). Title a pull request like a commit message, and merge it into `development` with a rebase.
 - Only `main` and `development` stay. Delete every other branch, locally and on origin, once its pull request is merged into `development` (GitHub deletes the remote one on merge; `make tidy` deletes the rest, and only branches whose merged pull request had exactly their tip). Never leave a merged branch behind.
 - When `main` moves and CI passes, `.github/scripts/release` publishes the next version from the commits since the last tag (`!` → major, `feat` → minor, `fix`/`perf` → patch; `docs`, `chore`, `ci` and the like release nothing). Never tag or create releases by hand.
 
