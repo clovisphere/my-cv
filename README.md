@@ -43,23 +43,24 @@ The project folder must be a Git checkout, because `make install` adds a Git hoo
 ```bash
 make install                              # 1️⃣ first time, and after dependency updates
 uv run cv init "Your Name"                # 2️⃣ creates docs/your-name-cv.yaml
-# 3️⃣ edit that file: replace every detail with your own
+# 3️⃣ edit that file: fill in the placeholders, and your own email
 uv run cv build docs/your-name-cv.yaml    # 4️⃣ creates your-name-cv.html, .pdf and .md beside it
 ```
 
-⚠️ The new file is a copy of Clovis's CV with only the `name` changed. Replace **everything** else, including the comment at the top, `headings`, links and the website. The build refuses to run while `contact.email` is still the example's, but it **can't detect any other detail you left unchanged**. Read your PDF before you send it.
+ℹ️ The new file is a small starter: your `name`, a placeholder `headline` and email, and every other section as a commented-out example (remove the `#` to use one). The build refuses to run while `contact.email` is still the placeholder, but it **can't tell whether you replaced the rest**, so read your PDF before you send it.
 
 ## 💻 Commands
 
 | Command | What it does |
 |---|---|
-| `uv run cv init NAME [--dir DIR]` | 🆕 Copies the base CV to `DIR/<name>-cv.yaml` and sets its `name` to NAME |
+| `uv run cv init NAME [--dir DIR]` | 🆕 Writes a starter file, `DIR/<name>-cv.yaml`, with `name` set to NAME |
 | `uv run cv build [PATH] [--preview PNG]` | 🏗️ Checks the file, then writes HTML, PDF and Markdown beside it, with the same name |
 
 **`init`**
 
 - `DIR` defaults to the project's `docs/` folder. It's created if it doesn't exist.
 - The file name is NAME in lower case: letters and digits are kept, in any script, and everything else becomes single hyphens. `"Jane Doe"` gives `jane-doe-cv.yaml`. NAME needs at least one letter or digit.
+- The starter holds only the required keys; every other section is a commented-out example of its shape. Its email is a placeholder, and `build` refuses it until you change it.
 - It never overwrites an existing file, and there is no option to force it.
 
 To keep your CV in another folder, even outside the project, use `--dir`:
@@ -168,7 +169,7 @@ The browser tab of the HTML version shows your initials on a teal square.
 
 ## 🧷 Keep the base CV
 
-`docs/cv.yaml` and its outputs (`docs/cv.html`, `docs/cv.pdf`, `docs/cv.md`) stay in the project: `init` copies the base, `build` uses it by default, and the tests need it. Don't delete it or replace it with your own. Create yours with `cv init`, under your own name, in `docs/` or in another folder.
+`docs/cv.yaml` and its outputs (`docs/cv.html`, `docs/cv.pdf`, `docs/cv.md`) stay in the project: `build` uses it by default, and the tests and the example in this README need it. Don't delete it or replace it with your own. Create yours with `cv init`, under your own name, in `docs/` or in another folder.
 
 `tests/integration/test_clovis.py` holds content rules for Clovis's CV only. If you use this project for yourself, you can delete it.
 
@@ -195,7 +196,7 @@ The release notes list the changes under those headings. Preview the next one wi
 ## 🔒 Before you share
 
 - **This project contains a real person's CV.** A shared copy includes Clovis's name, email, website, work history (including a career break), education and talks, along with the places named in the talks (Nairobi) and education (Baraton), in `docs/cv.*`, `preview.png` and elsewhere in the project.
-- **A CV you create starts with those details**, until you replace them.
+- **A CV you create with `init` starts from a blank starter**, not from those details.
 - **Git ignores files named `*-cv.yaml`, `*-cv.yml`, `*-cv.html`, `*-cv.pdf` and `*-cv.md`**, so the CVs that `init` creates, and their outputs, aren't committed by default. The base `docs/cv.*` files stay tracked.
 - **Other names aren't ignored.** That includes a CV you rename (such as `jane.yaml`), preview images, and `preview.png`, even when it shows your CV. Check `git status` before you commit or publish.
 
@@ -220,6 +221,6 @@ The release notes list the changes under those headings. Preview the next one wi
 
 The code, the CV template and its design, and the other tooling are under the MIT License.
 
-The licence does **not** cover Clovis Mugaruka's CV content or personal details: `docs/cv.yaml`, `docs/cv.html`, `docs/cv.pdf`, `docs/cv.md`, `preview.png`, and any copy of those details elsewhere in the project (such as in tests, or in a CV created from the base one). All rights in that content are reserved. To use this project for your own CV, replace every one of those details.
+The licence does **not** cover Clovis Mugaruka's CV content or personal details: `docs/cv.yaml`, `docs/cv.html`, `docs/cv.pdf`, `docs/cv.md`, `preview.png`, and any copy of those details elsewhere in the project (such as in tests, or in a CV copied from the base one). All rights in that content are reserved. To use this project for your own CV, start from `cv init`, not from a copy of those files.
 
 See [`LICENSE`](LICENSE) for the full text.

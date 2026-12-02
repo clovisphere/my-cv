@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from my_cv import cli
-from my_cv.schema import load
+from my_cv.schema import CV, load
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "docs" / "cv.yaml"
@@ -54,21 +54,30 @@ def error_from(capsys, argv):
 
 
 def use_own_email(path, email="jane@example.test"):
+    """Swap the base CV's email, or the starter's placeholder, for one of your own."""
     text = path.read_text(encoding="utf-8")
-    path.write_text(text.replace(load(BASE).contact.email, email), encoding="utf-8")
+    for old in (load(BASE).contact.email, cli.PLACEHOLDER_EMAIL):
+        text = text.replace(old, email)
+    path.write_text(text, encoding="utf-8")
 
 
-def test_init_copies_example_with_new_name(tmp_path, capsys):
+def test_init_writes_a_starter_with_the_name(tmp_path, capsys):
     assert cli.main(["init", "Jane Doe", "--dir", "."]) == 0
-    assert "replace" in capsys.readouterr().out
+    assert "uv run cv build" in capsys.readouterr().out
     target = tmp_path / "jane-doe-cv.yaml"
     assert list(tmp_path.iterdir()) == [target]
-    assert load(target).model_dump() == {**load(BASE).model_dump(), "name": "Jane Doe"}
-    before = BASE.read_text(encoding="utf-8").splitlines(keepends=True)
-    after = target.read_text(encoding="utf-8").splitlines(keepends=True)
-    changed = [old for old, new in zip(before, after, strict=True) if old != new]
-    assert len(changed) == 1
-    assert changed[0].startswith("name:")
+    assert load(target).name == "Jane Doe"
+
+
+def test_init_starter_shows_every_section_and_none_of_the_base_cv(tmp_path):
+    assert cli.main(["init", "Jane Doe", "--dir", "."]) == 0
+    text = (tmp_path / "jane-doe-cv.yaml").read_text(encoding="utf-8")
+    # A section the starter forgets is one a new user never learns about.
+    assert [key for key in CV.model_fields if f"{key}:" not in text] == []
+    # The starter must not carry a real person's career into someone else's CV.
+    base = load(BASE)
+    assert base.contact.email not in text
+    assert base.experience[0].company not in text
 
 
 @pytest.mark.parametrize(
@@ -84,8 +93,7 @@ def test_init_copies_example_with_new_name(tmp_path, capsys):
 def test_init_writes_any_name_literally(tmp_path, name):
     assert cli.main(["init", name, "--dir", "out"]) == 0
     (target,) = (tmp_path / "out").iterdir()
-    assert load(target).model_dump() == {**load(BASE).model_dump(), "name": name}
-    assert len(target.read_text(encoding="utf-8").splitlines()) == len(BASE.read_text(encoding="utf-8").splitlines())
+    assert load(target).name == name
 
 
 def test_init_creates_the_folder(tmp_path):
@@ -131,70 +139,10 @@ def test_init_where_folder_cannot_be_made(tmp_path, capsys):
     assert (tmp_path / "me").read_text() == "a file"
 
 
-def test_init_without_the_example(tmp_path, monkeypatch, capsys):
+def test_init_does_not_need_the_base_cv(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "EXAMPLE", tmp_path / "docs" / "cv.yaml")
-    err = error_from(capsys, ["init", "Jane Doe"])
-    assert "base CV" in err
-    assert "Restore" in err
-    assert list(tmp_path.iterdir()) == []
-
-
-BASE_REST = "\n# about\nheadline: Tester\ncontact:\n  email: base@example.test\n"
-
-
-@pytest.mark.parametrize(
-    "entry",
-    [
-        "name: >-\n  Base\n  Person\n",
-        "name: |-\n  Base Person\n\n",
-        "name: Base\n  Person\n",
-        'name: "Base\n  Person"\n',
-        "name:\n  Base Person\n",
-    ],
-    ids=["folded block", "literal block", "two-line plain", "two-line quoted", "on the next line"],
-)
-def test_init_replaces_a_name_written_over_several_lines(tmp_path, project, entry):
-    project.write_text("# mine\n" + entry + BASE_REST, encoding="utf-8")
-    assert cli.main(["init", "Jane Doe", "--dir", "out"]) == 0
-    target = tmp_path / "out" / "jane-doe-cv.yaml"
-    assert load(target).model_dump() == {**load(project).model_dump(), "name": "Jane Doe"}
-    text = target.read_text(encoding="utf-8")
-    assert text.startswith("# mine\nname:")
-    assert text.endswith(BASE_REST)
-
-
-@pytest.mark.parametrize(
-    "start",
-    [
-        "<<: {name: Base Person}\nheadline: Tester\n",
-        "headline: &shared Tester\nname: *shared\n",
-        "name: &shared Base Person\nheadline: *shared\n",
-    ],
-    ids=["name merged in", "name is an alias", "name is reused"],
-)
-def test_init_writes_nothing_when_only_the_name_cannot_change(tmp_path, project, capsys, start):
-    project.write_text(start + "contact:\n  email: base@example.test\n", encoding="utf-8")
-    load(project)
-    before = snapshot(tmp_path)
-    assert "Cannot change only the name" in error_from(capsys, ["init", "Jane Doe", "--dir", "out"])
-    assert snapshot(tmp_path) == before
-
-
-@pytest.mark.parametrize("quoted", ['"Someone Else"', '"Jane Doe"\nstrengths: [slipped in]'], ids=["name", "other"])
-def test_init_writes_nothing_if_the_copy_would_say_something_else(tmp_path, project, capsys, monkeypatch, quoted):
-    # No known base or name gets this far, so stand in for the quoting to make the copy come out wrong.
-    project.write_text("name: Base Person" + BASE_REST, encoding="utf-8")
-    monkeypatch.setattr(cli.yaml, "safe_dump", lambda *args, **kwargs: quoted)
-    before = snapshot(tmp_path)
-    assert "Cannot change only the name" in error_from(capsys, ["init", "Jane Doe", "--dir", "out"])
-    assert snapshot(tmp_path) == before
-
-
-def test_init_from_a_base_that_is_not_utf8(tmp_path, project, capsys):
-    project.write_bytes("name: José\n".encode("latin-1"))
-    before = snapshot(tmp_path)
-    assert "not UTF-8" in error_from(capsys, ["init", "Jane Doe", "--dir", "out"])
-    assert snapshot(tmp_path) == before
+    assert cli.main(["init", "Jane Doe"]) == 0
+    assert [p.name for p in (tmp_path / "docs").iterdir()] == ["jane-doe-cv.yaml"]
 
 
 def test_init_refuses_a_name_that_is_not_utf8(tmp_path, capsys):
@@ -203,14 +151,23 @@ def test_init_refuses_a_name_that_is_not_utf8(tmp_path, capsys):
     assert list(tmp_path.iterdir()) == []
 
 
-def test_build_refuses_unchanged_example_details(tmp_path, capsys):
+def test_build_refuses_the_starters_placeholder_email(tmp_path, capsys):
     assert cli.main(["init", "Jane Doe", "--dir", "."]) == 0
-    source = tmp_path / "jane-doe-cv.yaml"
-    # In other letter case, which still names the example's inbox.
-    use_own_email(source, load(BASE).contact.email.upper())
     before = snapshot(tmp_path)
     capsys.readouterr()
     err = error_from(capsys, ["build", "jane-doe-cv.yaml"])
+    assert "contact.email" in err
+    assert "placeholder" in err
+    assert snapshot(tmp_path) == before
+
+
+def test_build_refuses_unchanged_example_details(tmp_path, capsys):
+    # A hand copy of the base CV, with its email in another letter case, which still names the example's inbox.
+    source = tmp_path / "jane.yaml"
+    shutil.copy(BASE, source)
+    use_own_email(source, load(BASE).contact.email.upper())
+    before = snapshot(tmp_path)
+    err = error_from(capsys, ["build", "jane.yaml"])
     assert "contact.email" in err
     assert "replace the example details" in err.lower()
     assert snapshot(tmp_path) == before

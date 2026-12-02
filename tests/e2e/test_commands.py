@@ -73,10 +73,10 @@ def test_init_edit_build(folder):
     assert "jane@example.test" in source.with_suffix(".md").read_text(encoding="utf-8")
 
 
-def test_build_of_the_unedited_copy_fails(folder):
+def test_build_of_the_unedited_starter_fails(folder):
     created = cv("init", "Jane Doe", "--dir", str(folder))
     assert created.returncode == 0, created.stderr
-    assert_fails_with(cv("build", str(folder / "jane-doe-cv.yaml")), "Replace the example details with your own")
+    assert_fails_with(cv("build", str(folder / "jane-doe-cv.yaml")), "placeholder")
     assert [p.name for p in folder.iterdir()] == ["jane-doe-cv.yaml"]
 
 
