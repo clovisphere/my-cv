@@ -9,6 +9,7 @@ A command-line tool, `cv`, that turns a YAML file into a one-page CV (HTML, PDF 
 | `src/my_cv/render.py` | Rendering, and writing the output files |
 | `src/my_cv/pdf.py` | Printing, Markdown, preview and the overflow check |
 | `src/my_cv/cli.py` | The `cv init` and `cv build` commands |
+| `src/my_cv/starter.yaml` | The file `cv init` writes: required keys, and every section as a commented-out example |
 
 Run `make` to list the commands; `make all` builds the base CV and runs the tests; `make lint` runs the pre-commit checks, some of which edit files, so reread what you changed. Manage dependencies with `uv add` and `uv remove` (`--dev` for test tools), and keep `uv.lock` in step; don't use `pip`.
 
@@ -17,8 +18,8 @@ Follow `STYLES.md` for code and writing style. `README.md` describes the command
 ## Tool rules
 - Never delete, replace or rename `docs/cv.yaml` or its outputs, `docs/cv.html`, `docs/cv.pdf` and `docs/cv.md`; a build updates the outputs. Another person's CV is added beside them under its own name (`cv init`).
 - `docs/cv.yaml` is the source. Never edit `cv.html`, `cv.pdf` or `cv.md` by hand: they're generated.
-- `cv init` never overwrites a file, and a failed build leaves earlier outputs as they were.
-- A build of any other CV fails while its `contact.email` is still the base CV's.
+- `cv init` writes a blank starter (`src/my_cv/starter.yaml`), never a copy of the base CV, and never overwrites a file; a failed build leaves earlier outputs as they were.
+- A build of any other CV fails while its `contact.email` is still the base CV's or the starter's placeholder.
 - Content lives in YAML and the design in the template. Only `name`, `headline` and `contact.email` are required, and an absent section leaves no heading.
 - The tool never sorts lists, and never shrinks, clips or drops content to make it fit.
 

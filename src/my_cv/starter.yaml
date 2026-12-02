@@ -1,0 +1,62 @@
+# Your CV. Replace the placeholders below, then build it: uv run cv build <this file>
+# Only name, headline and contact.email are required. Remove the # in front of a section to use it,
+# and keep nothing you don't want: a section you leave out leaves no heading behind.
+# Lists keep the order you write them. Text is plain text. Put quotes around a value that has ": " or " #" in it.
+
+name: NAME
+headline: Your headline, such as Software Engineer
+
+# summary: Two or three sentences about you.
+
+contact:
+  email: you@example.com
+  # website: www.example.com        # no http:// or https://
+
+# experience:
+#   - title: Software Engineer
+#     company: Example Ltd
+#     start: Jan 2025               # Mon YYYY, in English
+#     end: Present                  # Mon YYYY, or Present
+#     highlights:
+#       - What you built or did, and the result when you know it.
+
+# projects:
+#   - name: Project name
+#     url: https://example.com/project
+#     description: What it is and what it does.
+#     stack:
+#       - Tool one
+#       - Tool two
+
+# strengths:
+#   - Something you are good at
+
+# skills:
+#   Languages:
+#     - Python
+
+# side_projects:
+#   - name: Side project name
+#     url: https://example.com/side-project
+#     description: A line about it.
+
+# talks:
+#   - name: Event name
+#     description: What you talked about.
+
+# education:
+#   - qualification: Bachelor of Science in Something
+#     school: Example University
+#     start: 2015                   # a year
+#     end: 2019
+
+# Rename any section heading here. These are the defaults:
+# headings:
+#   experience: Experience
+#   projects: Selected projects
+#   contact: Contact
+#   strengths: Strengths
+#   skills: Skills
+#   side_projects: Side projects
+#   talks: Talks
+#   education: Education
