@@ -90,6 +90,11 @@ lint:
 # 🧹 Cleanup
 # --------------------------
 
+.PHONY: tidy
+## tidy: 🌿 Delete branches, local and on origin, whose pull request was merged into development.
+tidy:
+	@.github/scripts/tidy-branches
+
 .PHONY: clean
 ## clean: 🧹 Remove caches (keeps the CV files and .venv/).
 clean:

@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Keeps `main` and `development` as the only long-lived branches: deletes every other branch, locally and on
+# origin, once its pull request into `development` has been merged. `make tidy` runs it.
+#
+# A branch goes only if a merged pull request had exactly the branch's current tip, so a branch that gained
+# commits after its merge (or was never merged) is kept and reported. GitHub already deletes the remote branch
+# when a pull request merges; this catches the rest, and the local copies, which a rebase merge leaves behind
+# as "unmerged" to `git branch -d`.
+#
+# DRY_RUN=1 lists what would go without deleting.
+set -euo pipefail
+
+git fetch --prune --quiet origin
+
+merged_tips() { gh pr list --head "$1" --base development --state merged --json headRefOid --jq '.[].headRefOid'; }
+
+# Every branch name that exists here or on origin, but the two to keep.
+branches=$( { git for-each-ref --format='%(refname:short)' refs/heads;
+              git for-each-ref --format='%(refname:short)' refs/remotes/origin | sed 's#^origin/##'; } |
+  grep -Ev '^(main|development|origin|HEAD)$' | sort -u || true)
+
+[ -z "$branches" ] && { echo "Only main and development are left."; exit 0; }
+
+for branch in $branches; do
+  local_tip=$(git rev-parse --verify --quiet "refs/heads/$branch" || true)
+  remote_tip=$(git rev-parse --verify --quiet "refs/remotes/origin/$branch" || true)
+  tips=$(merged_tips "$branch")
+
+  # Each copy must match a merged pull request's tip; one that doesn't blocks the whole branch.
+  safe=1
+  for tip in $local_tip $remote_tip; do
+    grep -qx "$tip" <<<"$tips" || safe=0
+  done
+  if [ "$safe" = 0 ] || [ -z "$tips" ]; then
+    echo "Kept $branch: not merged into development, or it has commits since."
+    continue
+  fi
+
+  if [ -n "${DRY_RUN:-}" ]; then
+    echo "Would delete $branch${local_tip:+ (local)}${remote_tip:+ (origin)}"
+    continue
+  fi
+  if [ "$(git branch --show-current)" = "$branch" ]; then
+    git switch --quiet development
+  fi
+  [ -n "$local_tip" ] && git branch -D --quiet "$branch"
+  [ -n "$remote_tip" ] && git push --quiet origin --delete "$branch"
+  echo "Deleted $branch${local_tip:+ (local)}${remote_tip:+ (origin)}"
+done
