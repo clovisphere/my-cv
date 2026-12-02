@@ -1,10 +1,38 @@
-# 📄 my-cv
+```text
+   ____ ___  __  __      _______   __
+  / __ `__ \/ / / /_____/ ___/ | / /
+ / / / / / / /_/ /_____/ /__ | |/ /
+/_/ /_/ /_/\__, /      \___/ |___/
+          /____/
+```
 
-Describe yourself in a YAML file and get a one-page CV as PDF, Markdown and HTML. You never edit HTML. ✨
+[![CI](https://img.shields.io/github/actions/workflow/status/clovisphere/my-cv/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/clovisphere/my-cv/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/clovisphere/my-cv?logo=github&color=blue)](https://github.com/clovisphere/my-cv/releases)
+[![Python](https://img.shields.io/badge/Python-3.15-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![uv](https://img.shields.io/badge/uv-managed-DE5FE9?logo=uv&logoColor=white)](https://docs.astral.sh/uv/)
+[![Playwright](https://img.shields.io/badge/Playwright-Chromium-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/python/)
+[![Tests](https://img.shields.io/badge/tests-unit_·_integration_·_e2e-brightgreen)](tests)
+[![Ruff](https://img.shields.io/badge/code_style-Ruff-D7FF64?logo=ruff&logoColor=black)](https://docs.astral.sh/ruff/)
+[![Conventional Commits](https://img.shields.io/badge/Conventional_Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org/en/v1.0.0/)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-0f766e)](LICENSE)
 
-The example, and the base everything is built on, is Clovis Mugaruka's CV: [`docs/cv.yaml`](docs/cv.yaml).
+> 📄 *One YAML file in. One tidy A4 page out. You never touch HTML.* ✨
+
+<p align="center">
+  <a href="docs/cv.pdf"><img src="preview.png" alt="The example CV: one A4 page, two columns, teal accent" width="520"></a>
+</p>
+
+Describe yourself in a YAML file and get a one-page CV as **PDF**, **Markdown** and **HTML**. The example, and the base everything is built on, is Clovis Mugaruka's CV: [`docs/cv.yaml`](docs/cv.yaml).
 
 🌍 [www.clovisphere.com](https://www.clovisphere.com)
+
+## ✨ Why you might like it
+
+- 📄 **Always one page.** If your content doesn't fit, the build stops and names the section that overflowed. It never shrinks the type or drops a line behind your back.
+- 🗂️ **Content and design stay apart.** Your words live in YAML; the look lives in one template.
+- 🛡️ **Strict, friendly checks.** A typo in a key, a bad date or a stray quote fails with a message naming the field, such as `experience[2].end`.
+- 🧬 **Three outputs, one source.** The PDF, the Markdown and the HTML always agree, and a failed build leaves your earlier files untouched.
+- 🧪 **Tested like software.** Unit, integration (real Chromium) and end-to-end tests, run on every push.
 
 ## 🚀 Quick start
 
@@ -135,7 +163,7 @@ The browser tab of the HTML version shows your initials on a teal square.
 ## 📏 Limits
 
 - 📄 **One A4 page**, in one fixed two-column layout. The build stops if the main column, sidebar, email, website, dates or a project stack line doesn't fit, and names what overflowed. It never shrinks type or spacing, or drops content, to make room: cut or shorten your text.
-- 🍎 **macOS only so far.** The CV uses Helvetica Neue, with Arial as the fallback. It has only been built and checked on macOS, and other fonts may change the layout.
+- 🍎 **macOS only so far.** The CV uses Helvetica Neue, with Arial as the fallback. It has only been built and checked on macOS (CI runs on macOS for that reason), and other fonts may change the layout.
 - 🤖 It hasn't been tested with real applicant-tracking software. The two-column layout may not suit every system.
 
 ## 🧷 Keep the base CV
@@ -143,6 +171,19 @@ The browser tab of the HTML version shows your initials on a teal square.
 `docs/cv.yaml` and its outputs (`docs/cv.html`, `docs/cv.pdf`, `docs/cv.md`) stay in the project: `init` copies the base, `build` uses it by default, and the tests need it. Don't delete it or replace it with your own. Create yours with `cv init`, under your own name, in `docs/` or in another folder.
 
 `tests/integration/test_clovis.py` holds content rules for Clovis's CV only. If you use this project for yourself, you can delete it.
+
+## 🏷️ Releases
+
+Every push to `main` runs [CI](.github/workflows/ci.yml): the checks, the tests, and a check that the committed `docs/cv.html` and `docs/cv.md` are what the YAML builds today. When they pass, a [release](https://github.com/clovisphere/my-cv/releases) is published if the commits call for one. Versions follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and [SemVer](https://semver.org), and the Git tag is the version:
+
+| Commit | Release |
+|---|---|
+| `feat!: …` or a `BREAKING CHANGE:` footer | 💥 major (`v2.0.0`) |
+| `feat: …` | ✨ minor (`v1.1.0`) |
+| `fix: …` or `perf: …` | 🐛 patch (`v1.0.1`) |
+| `docs:`, `chore:`, `test:`, `refactor:` … | no release |
+
+The release notes list the changes under those headings. Preview the next one with `DRY_RUN=1 GITHUB_SHA=$(git rev-parse HEAD) .github/scripts/release`.
 
 ## 🔒 Before you share
 
@@ -163,6 +204,7 @@ The browser tab of the HTML version shows your initials on a teal square.
 | 🧪 `tests/` | Checks for the tool in three levels, `unit/`, `integration/` (real browser and files) and `e2e/` (the commands as a person runs them), and content rules for the base CV |
 | 🐍 `pyproject.toml`, `uv.lock`, `.python-version` | Python project and locked dependencies |
 | 🧰 `Makefile` | Shortcuts for the common commands |
+| 🚦 `.github/` | CI workflow, release script and Dependabot settings |
 | 🎨 `STYLES.md` | Code and writing style |
 | 🤖 `AGENTS.md`, `CLAUDE.md` | Instructions for AI coding agents |
 | ⚖️ `LICENSE` | What you may reuse |

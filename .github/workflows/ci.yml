@@ -1,0 +1,72 @@
+# Lints and tests every push to main and every pull request, with the same commands as locally.
+# Runs on macOS because the CV is set in Helvetica Neue, which Linux runners don't have: a different font could
+# change the layout and fail the one-page check. On main, once everything passes, it publishes a release if the
+# commits call for one (see .github/scripts/release).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request cancels the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Lint and test
+    runs-on: macos-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # Reads .python-version; installs uv and caches its downloads.
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install
+        run: |
+          uv sync --locked
+          uv run --locked playwright install chromium
+
+      - name: Lint
+        run: uv run --locked pre-commit run --all-files --show-diff-on-failure
+
+      - name: Test
+        run: make test
+
+      # The committed HTML and Markdown must be what the YAML builds today. (Not the PDF: its bytes change every run.)
+      - name: Check the base CV is up to date
+        run: |
+          make build
+          git diff --exit-code -- docs/cv.html docs/cv.md
+
+  release:
+    name: Release
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    # Releases one push at a time, never cancelled halfway.
+    concurrency:
+      group: release
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # all commits and tags, to find the last release
+
+      - name: Release
+        run: .github/scripts/release
+        env:
+          GH_TOKEN: ${{ github.token }}
