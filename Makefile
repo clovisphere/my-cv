@@ -5,7 +5,7 @@
 .DEFAULT_GOAL := help
 
 CV      ?= docs/cv.yaml
-PREVIEW := preview.png
+PREVIEW := docs/cv.png
 # Recipes read CV from the shell, in quotes, so a path with spaces stays one argument.
 export CV
 
@@ -43,7 +43,7 @@ install:
 # --------------------------
 
 .PHONY: build
-## build: 🏗️  Build docs/cv.yaml (or CV=path) and preview.png (or PREVIEW=path).
+## build: 🏗️  Build docs/cv.yaml (or CV=path) and docs/cv.png (or PREVIEW=path).
 build:
 	@echo "🏗️  Building the CV..."
 	@uv run --locked cv build "$$CV" --preview "$(PREVIEW)"

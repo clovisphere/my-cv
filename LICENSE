@@ -5,7 +5,7 @@ The MIT License below covers the code and other tooling in this repository,
 including the CV template and its design.
 
 It does NOT cover Clovis Mugaruka's CV content or personal details: the files
-docs/cv.yaml, docs/cv.html, docs/cv.pdf, docs/cv.md and preview.png, and any
+docs/cv.yaml, docs/cv.html, docs/cv.pdf, docs/cv.md and docs/cv.png, and any
 copy of those details elsewhere in this repository (for example in tests or in
 a CV created from the base one). All rights in that content are reserved.
 To use this project for your own CV, replace every one of those details.

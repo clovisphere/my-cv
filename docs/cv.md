@@ -64,14 +64,6 @@ _Project stack: Ruby/Sinatra, Python/Flask_
 **[Alice](https://github.com/clovisphere/alice)**: a service connecting KRA and M-Pesa for tax payments and record keeping.  
 _Project stack: Go_
 
-## Strengths
-
-- Test automation
-- Performance testing
-- CI/CD
-- Backend development
-- Mentoring
-
 ## Skills
 
 **Languages**  
