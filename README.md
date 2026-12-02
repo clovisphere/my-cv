@@ -43,7 +43,7 @@ The project folder must be a Git checkout, because `make install` adds a Git hoo
 ```bash
 make install                              # 1️⃣ first time, and after dependency updates
 uv run cv init "Your Name"                # 2️⃣ creates docs/your-name-cv.yaml
-# 3️⃣ edit that file: fill in the placeholders, and your own email
+# 3️⃣ edit that file: your headline, email and sections
 uv run cv build docs/your-name-cv.yaml    # 4️⃣ creates your-name-cv.html, .pdf and .md beside it
 ```
 
