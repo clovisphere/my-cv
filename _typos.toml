@@ -1,0 +1,7 @@
+# Correct names that the spelling check would otherwise "fix".
+[default.extend-words]
+jumo = "jumo"
+
+# A deliberately misspelled YAML key in the schema tests. Only the quoted forms are ignored.
+[default]
+extend-ignore-re = ['["`^]experiance\b']

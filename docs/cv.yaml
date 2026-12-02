@@ -1,0 +1,130 @@
+# Clovis Mugaruka's CV: the base of this project and its only example. Keep it.
+
+name: Clovis Mugaruka
+headline: Software Engineer · Backend & Test Automation
+summary: >-
+  Software engineer with 10+ years across backend development and quality engineering, including payments platforms.
+  I build and test reliable systems, automate repetitive work, and start by asking why before deciding how.
+
+contact:
+  email: clovis.mugaruka@gmail.com
+  website: www.clovisphere.com
+
+experience:
+  - title: Software Engineer
+    company: Freelance
+    start: Jan 2025
+    end: Present
+    highlights:
+      - Build backend services and integrations, choosing the technology to fit the problem.
+      - Automate workflows to remove repetitive work.
+      - Consult on loosely defined problems and turn them into practical solutions.
+  - title: Career break
+    company: Health and well-being
+    start: May 2023
+    end: Dec 2024
+  - title: QA Automation Engineer
+    company: Upwork
+    start: Nov 2022
+    end: May 2023
+    highlights:
+      - Built and maintained automated test suites with Selenium and Ruby.
+      - Designed Jenkins CI/CD pipelines for distributed teams.
+  - title: Senior Software Engineer in Test
+    company: Tala
+    start: Apr 2021
+    end: Nov 2022
+    highlights:
+      - Delivered automated testing for mobile and backend systems, cutting regression testing time by 30%.
+      - Implemented maintainable automated tests with the Spock framework.
+  - title: Quality Engineer
+    company: JUMO.WORLD
+    start: Jul 2017
+    end: Jun 2020
+    highlights:
+      - Designed and developed a Python performance testing framework using Locust and JMeter.
+      - Automated complex user scenarios to improve test coverage.
+      - Helped uncover bottlenecks and improve visibility into scalability and reliability.
+  - title: Senior Quality Engineer
+    company: Cellulant
+    start: Jan 2015
+    end: Jun 2017
+    highlights:
+      - Ran manual, functional and regression testing of B2B and consumer mobile payment platforms across regional markets.
+      - Mentored junior team members and helped teams stay aligned on quality and delivery goals.
+  - title: Quality Engineer
+    company: Cellulant
+    start: Nov 2011
+    end: Jan 2015
+
+projects:
+  - name: OneLynk
+    url: https://onelynk.io
+    description: a bulk SMS platform for contacts, campaign scheduling and delivery tracking.
+    stack:
+      - Ruby/Sinatra
+      - HTMX
+  - name: ChezaCash
+    url: https://chezacash.com
+    description: built Aurora and Astra, services handling M-Pesa deposits, withdrawals and payment confirmations.
+    stack:
+      - Ruby/Sinatra
+      - Python/Flask
+  - name: Alice
+    url: https://github.com/clovisphere/alice
+    description: a service connecting KRA and M-Pesa for tax payments and record keeping.
+    stack:
+      - Go
+
+strengths:
+  - Test automation
+  - Performance testing
+  - CI/CD
+  - Backend development
+  - Mentoring
+
+skills:
+  Languages:
+    - Python
+    - Go
+    - Ruby
+    - Elixir
+  Frameworks:
+    - Sinatra
+    - Phoenix
+    - Flask
+    - Rails
+  Testing:
+    - k6
+    - Locust
+    - Playwright
+    - Selenium
+  CI/CD:
+    - GitHub Actions
+    - GitLab CI/CD
+    - Jenkins
+
+side_projects:
+  - name: Omar
+    url: https://github.com/clovisphere/omar
+    description: Open-source AI assistant for spiritual and philosophical questions. Python, Google ADK.
+  - name: Algebraconda
+    url: https://github.com/clovisphere/algebraconda
+    description: Snake meets mental arithmetic.
+
+talks:
+  - name: Nairobi Tech Week, 4th edition
+    description: Performance testing workshop.
+  - name: Quality Engineer Meetup
+    description: API testing fundamentals.
+
+education:
+  - qualification: Bachelor of Science in Software Engineering
+    school: University of Eastern Africa, Baraton
+    start: 2007
+    end: 2011
+
+headings:
+  projects: Selected client work
+  side_projects: Projects
+  talks: Talks · 2019

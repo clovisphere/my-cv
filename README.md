@@ -1,0 +1,176 @@
+# 📄 my-cv
+
+Describe yourself in a YAML file and get a one-page CV as PDF, Markdown and HTML. You never edit HTML. ✨
+
+The example, and the base everything is built on, is Clovis Mugaruka's CV: [`docs/cv.yaml`](docs/cv.yaml).
+
+🌍 [www.clovisphere.com](https://www.clovisphere.com)
+
+## 🚀 Quick start
+
+You need [uv](https://docs.astral.sh/uv/), `make` and Git. uv manages Python and the packages, using the versions locked in `uv.lock`. Run the commands from the project folder.
+
+The project folder must be a Git checkout, because `make install` adds a Git hook: clone the project, or run `git init` in the folder first.
+
+```bash
+make install                              # 1️⃣ first time, and after dependency updates
+uv run cv init "Your Name"                # 2️⃣ creates docs/your-name-cv.yaml
+# 3️⃣ edit that file: replace every detail with your own
+uv run cv build docs/your-name-cv.yaml    # 4️⃣ creates your-name-cv.html, .pdf and .md beside it
+```
+
+⚠️ The new file is a copy of Clovis's CV with only the `name` changed. Replace **everything** else, including the comment at the top, `headings`, links and the website. The build refuses to run while `contact.email` is still the example's, but it **can't detect any other detail you left unchanged**. Read your PDF before you send it.
+
+## 💻 Commands
+
+| Command | What it does |
+|---|---|
+| `uv run cv init NAME [--dir DIR]` | 🆕 Copies the base CV to `DIR/<name>-cv.yaml` and sets its `name` to NAME |
+| `uv run cv build [PATH] [--preview PNG]` | 🏗️ Checks the file, then writes HTML, PDF and Markdown beside it, with the same name |
+
+**`init`**
+
+- `DIR` defaults to the project's `docs/` folder. It's created if it doesn't exist.
+- The file name is NAME in lower case: letters and digits are kept, in any script, and everything else becomes single hyphens. `"Jane Doe"` gives `jane-doe-cv.yaml`. NAME needs at least one letter or digit.
+- It never overwrites an existing file, and there is no option to force it.
+
+To keep your CV in another folder, even outside the project, use `--dir`:
+
+```bash
+uv run cv init "Your Name" --dir path/to/folder
+uv run cv build path/to/folder/your-name-cv.yaml
+```
+
+**`build`**
+
+- Without a `PATH`, it builds the base CV, `docs/cv.yaml`.
+- `PATH` must end in `.yaml` or `.yml`.
+- It replaces the `.html`, `.pdf` and `.md` files that have the same name as your YAML file, in the same folder.
+- A preview image is saved only with `--preview`. Its name must end in `.png`, its folder must already exist, and it can't point to the CV file or to one of the build's other outputs. An existing image there is replaced.
+- A file that would write over the base CV's outputs (such as `docs/cv.yml`) is refused.
+- Problems such as a missing or invalid file, content that doesn't fit, or a missing print browser end with a message saying what to fix. A failed build leaves your earlier outputs as they were.
+
+### 🧰 Make shortcuts
+
+| Command | What it does |
+|---|---|
+| `make` | 📋 List all commands |
+| `make install` | 📦 Install dependencies, the print browser (Chromium) and the Git hook |
+| `make build` | 🏗️ Build the base CV and `preview.png` (`PREVIEW=path` saves the image elsewhere) |
+| `make all` | 🚀 Build, then test |
+| `make test` | 🧪 Run the unit, integration and end-to-end tests (`LEVEL=unit`, `integration` or `e2e` runs one level; `ARGS="-k name"` filters) |
+| `make lint` | 🔍 Run the code, spelling, file and secret checks (some fix what they find; spelling is report-only) |
+| `make open` | 📕 Build, then open the PDF (macOS) |
+| `make preview` | 🖼️ Build, then open the preview image (macOS) |
+| `make clean` | 🧹 Remove `.pytest_cache/`, `__pycache__/` and `.pyc` files outside `.venv/` |
+
+`build`, `all`, `open` and `preview` accept `CV=path`, such as `make open CV=docs/your-name-cv.yaml`. The tests don't change with `CV`. Quote a path that has spaces: `make build CV="my folder/your-name-cv.yaml"`.
+
+⚠️ `make lint` first marks every new file that Git doesn't ignore as intent-to-add. A later `git commit -a` would then include those files, such as a CV you renamed to `jane.yaml` or an extra preview image.
+
+⚠️ With any `CV`, these four commands still write `preview.png`, which Git tracks, unless you pass `PREVIEW=path`. After building your own CV this way, run `make build` to put the base preview back before you commit. `uv run cv build` without `--preview` leaves it alone.
+
+## ✏️ Writing your CV
+
+Only `name`, `headline` and `contact.email` are required. A small, complete file:
+
+```yaml
+name: Jane Doe
+headline: Software Engineer
+contact:
+  email: jane@example.com
+experience:
+  - title: Software Engineer
+    company: Example Ltd
+    start: Jan 2025
+    end: Present
+    highlights:
+      - Built the billing service.
+```
+
+In the tables below, `?` marks an optional key. A section you leave out leaves no heading behind.
+
+| Key | Shape | Shown as |
+|---|---|---|
+| `name` | text | Top of the main column |
+| `headline` | text | Under your name |
+| `summary?` | text | Under the headline |
+| `contact` | `email`, `website?` | Sidebar: Contact |
+| `experience?` | list: `title`, `company?`, `start`, `end`, `highlights?` (list) | Main column: Experience |
+| `projects?` | list: `name`, `url?`, `description`, `stack?` (list) | Main column: Selected projects, undated; `stack` is a teal "Project stack" line |
+| `strengths?` | list of text | Sidebar: Strengths |
+| `skills?` | each label with a list of text | Sidebar: Skills |
+| `side_projects?` | list: `name`, `url?`, `description` | Sidebar: Side projects |
+| `talks?` | list: `name`, `description?` | Sidebar: Talks |
+| `education?` | list: `qualification`, `school`, `start?`, `end?` | Sidebar: Education |
+| `headings?` | replacement heading text, see below | Any section heading |
+
+`headings` takes any of these keys. The base CV uses it for "Selected client work", "Projects" and "Talks · 2019".
+
+| `headings` key | Default |
+|---|---|
+| `experience` | Experience |
+| `projects` | Selected projects |
+| `contact` | Contact |
+| `strengths` | Strengths |
+| `skills` | Skills |
+| `side_projects` | Side projects |
+| `talks` | Talks |
+| `education` | Education |
+
+The Markdown version puts your contact details under the introduction, without a Contact heading.
+
+### 📐 Rules
+
+- ↕️ Lists and skill labels appear in the order you write them. Nothing is sorted.
+- 🚫 Unknown and repeated keys are errors, so a misspelling isn't silently ignored. Errors in the content name the field, such as `experience[2].end`.
+- 📅 `experience` dates are `Mon YYYY`, with the month in English, such as `Jan 2025`; `end` may also be `Present`. `education` dates are years, such as `2011`.
+- 🔤 All text is plain text: HTML or Markdown that you type appears literally.
+- 🔗 Write `website` without `http://` or `https://`: it's shown as written, and linked with `https://`. Every `url` must start with `http://` or `https://`.
+- 💬 If YAML reads a value as something other than text (such as `no` or `42`), put quotes around it. Text containing `: ` or ` #` needs quotes too.
+- 🕳️ An optional key with no value counts as left out.
+
+The browser tab of the HTML version shows your initials on a teal square.
+
+## 📏 Limits
+
+- 📄 **One A4 page**, in one fixed two-column layout. The build stops if the main column, sidebar, email, website, dates or a project stack line doesn't fit, and names what overflowed. It never shrinks type or spacing, or drops content, to make room: cut or shorten your text.
+- 🍎 **macOS only so far.** The CV uses Helvetica Neue, with Arial as the fallback. It has only been built and checked on macOS, and other fonts may change the layout.
+- 🤖 It hasn't been tested with real applicant-tracking software. The two-column layout may not suit every system.
+
+## 🧷 Keep the base CV
+
+`docs/cv.yaml` and its outputs (`docs/cv.html`, `docs/cv.pdf`, `docs/cv.md`) stay in the project: `init` copies the base, `build` uses it by default, and the tests need it. Don't delete it or replace it with your own. Create yours with `cv init`, under your own name, in `docs/` or in another folder.
+
+`tests/integration/test_clovis.py` holds content rules for Clovis's CV only. If you use this project for yourself, you can delete it.
+
+## 🔒 Before you share
+
+- **This project contains a real person's CV.** A shared copy includes Clovis's name, email, website, work history (including a career break), education and talks, along with the places named in the talks (Nairobi) and education (Baraton), in `docs/cv.*`, `preview.png` and elsewhere in the project.
+- **A CV you create starts with those details**, until you replace them.
+- **Git ignores files named `*-cv.yaml`, `*-cv.yml`, `*-cv.html`, `*-cv.pdf` and `*-cv.md`**, so the CVs that `init` creates, and their outputs, aren't committed by default. The base `docs/cv.*` files stay tracked.
+- **Other names aren't ignored.** That includes a CV you rename (such as `jane.yaml`), preview images, and `preview.png`, even when it shows your CV. Check `git status` before you commit or publish.
+
+## 📦 What's inside
+
+| File | What it is |
+|---|---|
+| 🗂️ `docs/cv.yaml` | The base CV's content, which is Clovis's. Yours goes in your own file, such as `your-name-cv.yaml` |
+| 📕 `docs/cv.pdf` | The finished base CV |
+| 📝 `docs/cv.md`, 🌐 `docs/cv.html` | Markdown and HTML versions, generated by the build (don't edit them) |
+| 🖼️ `preview.png` | Image of the latest `make build` |
+| ⚙️ `src/my_cv/` | The `cv` command; the design is in `template.html.j2` |
+| 🧪 `tests/` | Checks for the tool in three levels, `unit/`, `integration/` (real browser and files) and `e2e/` (the commands as a person runs them), and content rules for the base CV |
+| 🐍 `pyproject.toml`, `uv.lock`, `.python-version` | Python project and locked dependencies |
+| 🧰 `Makefile` | Shortcuts for the common commands |
+| 🎨 `STYLES.md` | Code and writing style |
+| 🤖 `AGENTS.md`, `CLAUDE.md` | Instructions for AI coding agents |
+| ⚖️ `LICENSE` | What you may reuse |
+
+## ⚖️ Licence
+
+The code, the CV template and its design, and the other tooling are under the MIT License.
+
+The licence does **not** cover Clovis Mugaruka's CV content or personal details: `docs/cv.yaml`, `docs/cv.html`, `docs/cv.pdf`, `docs/cv.md`, `preview.png`, and any copy of those details elsewhere in the project (such as in tests, or in a CV created from the base one). All rights in that content are reserved. To use this project for your own CV, replace every one of those details.
+
+See [`LICENSE`](LICENSE) for the full text.

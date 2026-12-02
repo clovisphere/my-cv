@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# other people's CVs (`cv init` names them <name>-cv.*); the base docs/cv.* stays tracked
+*-cv.yaml
+*-cv.yml
+*-cv.html
+*-cv.pdf
+*-cv.md
