@@ -2,7 +2,7 @@
 
 Software Engineer · Backend & Test Automation
 
-Software engineer with 10+ years across backend development and quality engineering, including payments platforms. I build and test reliable systems, automate repetitive work, and start by asking why before deciding how.
+Software Engineer with 10+ years of experience spanning backend architecture, quality engineering, and high-reliability payments platforms. Proven track record of building scalable systems and eliminating manual toil through automation, grounded in a product-first mindset that questions why before engineering how.
 
 [clovis.mugaruka@gmail.com](mailto:clovis.mugaruka@gmail.com) · [www.clovisphere.com](https://www.clovisphere.com)
 
