@@ -76,13 +76,6 @@ projects:
     stack:
       - Go
 
-strengths:
-  - Test automation
-  - Performance testing
-  - CI/CD
-  - Backend development
-  - Mentoring
-
 skills:
   Languages:
     - Python
