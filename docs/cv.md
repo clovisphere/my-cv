@@ -1,6 +1,6 @@
 # Clovis Mugaruka
 
-Software Engineer · Backend & Test Automation
+Software Engineer · Backend & Automation
 
 Software Engineer with 10+ years of experience spanning backend architecture, quality engineering, and high-reliability payments platforms. Proven track record of building scalable systems and eliminating manual toil through automation, grounded in a product-first mindset that questions why before engineering how.
 
@@ -24,7 +24,7 @@ _May 2023 – Dec 2024_
 
 _Nov 2022 – May 2023_
 
-- Built and maintained automated test suites with Selenium and Ruby.
+- Wrote Ruby/Selenium tests with the engineering team on Upwork's in-house framework.
 - Designed Jenkins CI/CD pipelines for distributed teams.
 
 ### Senior Software Engineer in Test · Tala
@@ -32,7 +32,7 @@ _Nov 2022 – May 2023_
 _Apr 2021 – Nov 2022_
 
 - Delivered automated testing for mobile and backend systems, cutting regression testing time by 30%.
-- Wrote automated tests in Groovy, Java and Kotlin with the Spock framework.
+- Wrote tests in Groovy (Spock), Java and Kotlin on an in-house framework that also used Scala.
 
 ### Software Engineer · Freelance
 
@@ -66,7 +66,7 @@ _Project stack: Ruby/Sinatra, TypeScript/JavaScript, Node.js, HTMX_
 **[ChezaCash](https://chezacash.com)**: built Aurora and Astra, services handling M-Pesa deposits, withdrawals and payment confirmations.  
 _Project stack: Ruby/Sinatra, Python/Flask_
 
-**[Alice](https://github.com/clovisphere/alice)**: a Go service connecting KRA and M-Pesa for tax payments and record keeping.  
+**[Alice](https://github.com/clovisphere/alice)**: a Go service linking KRA and M-Pesa for tax payments.  
 _Project stack: Go_
 
 ## Skills
