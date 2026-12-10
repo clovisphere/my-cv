@@ -49,6 +49,21 @@ uv run cv build docs/your-name-cv.yaml    # 4️⃣ creates your-name-cv.html, .
 
 ℹ️ The new file is a small starter: your `name`, a placeholder `headline` and email, and every other section as a commented-out example (remove the `#` to use one). The build refuses to run while `contact.email` is still the placeholder, but it **can't tell whether you replaced the rest**, so read your PDF before you send it.
 
+## 🤖 Why there are two PDFs
+
+Many employers use an **applicant tracking system (ATS)**: software that reads your CV, pulls out your jobs and skills, and lets recruiters search and filter applicants, often before a person opens the file.
+
+Some of that software reads straight across the page. On a two-column CV it glues the sidebar onto your work history, so headings get lost and skills land under the wrong job. `--ats` builds a second PDF from the same YAML, in one column, so it reads in the right order.
+
+| File | Send it |
+|---|---|
+| `<name>.pdf` | To people: the designed, two-column page |
+| `<name>.ats.pdf` | To job portals and online application forms |
+
+```bash
+uv run cv build docs/your-name-cv.yaml --ats
+```
+
 ## 💻 Commands
 
 | Command | What it does |
@@ -125,9 +140,9 @@ In the tables below, `?` marks an optional key. A section you leave out leaves n
 | `name` | text | Top of the main column |
 | `headline` | text | Under your name |
 | `summary?` | text | Under the headline |
-| `contact` | `email`, `website?` | Sidebar: Contact |
+| `contact` | `email`, `website?`, `github?` | Sidebar: Contact |
 | `experience?` | list: `title`, `company?`, `start`, `end`, `highlights?` (list) | Main column: Experience |
-| `projects?` | list: `name`, `url?`, `description`, `stack?` (list) | Main column: Selected projects, undated; `stack` is a teal "Project stack" line |
+| `projects?` | list: `name`, `url?`, `description`, `stack?` (list) | Main column: Selected projects, undated; `stack` is a teal "Technology" line |
 | `strengths?` | list of text | Sidebar: Strengths |
 | `skills?` | each label with a list of text | Sidebar: Skills |
 | `side_projects?` | list: `name`, `url?`, `description` | Sidebar: Side projects |
@@ -135,7 +150,7 @@ In the tables below, `?` marks an optional key. A section you leave out leaves n
 | `education?` | list: `qualification`, `school`, `start?`, `end?` | Sidebar: Education |
 | `headings?` | replacement heading text, see below | Any section heading |
 
-`headings` takes any of these keys. The base CV uses it for "Projects", "Open source" and "Talks · 2019".
+`headings` takes any of these keys. The base CV uses it for "Relevant Projects", "Technical Skills", "Open Source Projects" and "Talks & Community · 2019".
 
 | `headings` key | Default |
 |---|---|
@@ -156,7 +171,7 @@ The Markdown version puts your contact details under the introduction, without a
 - 🚫 Unknown and repeated keys are errors, so a misspelling isn't silently ignored. Errors in the content name the field, such as `experience[2].end`.
 - 📅 `experience` dates are `Mon YYYY`, with the month in English, such as `Jan 2025`; `end` may also be `Present`. `education` dates are years, such as `2011`.
 - 🔤 All text is plain text: HTML or Markdown that you type appears literally.
-- 🔗 Write `website` without `http://` or `https://`: it's shown as written, and linked with `https://`. Every `url` must start with `http://` or `https://`.
+- 🔗 Write `website` and `github` without `http://` or `https://`: they're shown as written, and linked with `https://`. Every `url` must start with `http://` or `https://`.
 - 💬 If YAML reads a value as something other than text (such as `no` or `42`), put quotes around it. Text containing `: ` or ` #` needs quotes too.
 - 🕳️ An optional key with no value counts as left out.
 
@@ -164,7 +179,7 @@ The browser tab of the HTML version shows your initials on a teal square.
 
 ## 📏 Limits
 
-- 📄 **One A4 page**, in one fixed two-column layout (plus the plain one-column copy from `--ats`). The build stops if the main column, sidebar, email, website, dates or a project stack line doesn't fit, and names what overflowed. It never shrinks type or spacing, or drops content, to make room: cut or shorten your text.
+- 📄 **One A4 page**, in one fixed two-column layout (plus the plain one-column copy from `--ats`). The build stops if the main column, sidebar, email, website, GitHub address, dates or a project's technology line doesn't fit, and names what overflowed. It never shrinks type or spacing, or drops content, to make room: cut or shorten your text.
 - 🍎 **macOS only so far.** The CV uses Helvetica Neue, with Arial as the fallback. It has only been built and checked on macOS (CI runs on macOS for that reason), and other fonts may change the layout.
 - 🤖 It hasn't been tested with real applicant-tracking software. The two-column layout may not suit every system: send those the `--ats` copy.
 

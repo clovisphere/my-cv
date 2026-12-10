@@ -29,7 +29,7 @@ Follow `STYLES.md` for code and writing style. `README.md` describes the command
 - Keep text at 8.5pt or larger. If content overflows, tighten spacing or cut content.
 - `<main>` comes before `<aside>` in the template so it is read first.
 - Work history dates use three aligned columns: start, dash, end.
-- Keep the `data-fit` attributes in the template (both columns, both contact lines, the dates and the project stacks); the build uses them to catch overflow.
+- Keep the `data-fit` attributes in the template (both columns, the contact lines, the dates and the project stacks); the build uses them to catch overflow.
 
 ## Clovis's CV
 These content rules apply to `docs/cv.yaml`, not to other people's CVs.
@@ -37,11 +37,11 @@ These content rules apply to `docs/cv.yaml`, not to other people's CVs.
 - Never auto-correct names. If the spelling check flags a correct one, add it to `_typos.toml`.
 - Don't invent achievements, metrics, technologies or leadership experience. Ask Clovis when a fact is missing.
 - Employers, job titles and dates follow the history Clovis confirmed: his LinkedIn history, except that Cellulant started in November 2011 and he freelanced from June 2020 to April 2021.
-- Header contacts are email and `www.clovisphere.com` only, with no LinkedIn or GitHub profile links. Links to individual projects are fine.
+- Header contacts are email, `www.clovisphere.com` and the GitHub profile, with no LinkedIn link. Links to individual projects are fine.
 - The freelance role names no programming languages.
 - No Strengths section: Clovis's CV leaves `strengths` out (the tool still supports it for other CVs).
 - Skill lists and project stacks are Clovis's choices. Don't extend them from websites, repositories or anywhere else unless he asks you to.
-- Client work is undated, in this order: OneLynk, ChezaCash, Alice. Each has a teal "Project stack" line. Alice is client work and also open source.
+- Client work is undated, in this order: OneLynk, ChezaCash, Alice. Each has a teal "Technology" line. Alice is client work and also open source.
 - Leave out attendee counts, the Craft Silicon internship, jokes and emojis. (Emojis are welcome in the README, not in the CV.)
 
 ## Branches and releases
