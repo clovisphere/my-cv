@@ -32,7 +32,7 @@ _Nov 2022 – May 2023_
 _Apr 2021 – Nov 2022_
 
 - Delivered automated testing for mobile and backend systems, cutting regression testing time by 30%.
-- Implemented maintainable automated tests with the Spock framework.
+- Wrote automated tests in Groovy, Java and Kotlin with the Spock framework.
 
 ### Software Engineer · Freelance
 
@@ -51,7 +51,8 @@ _Jul 2017 – Jun 2020_
 _Jan 2015 – Jun 2017_
 
 - Ran manual, functional and regression testing of B2B and consumer mobile payment platforms in 5+ African countries.
-- Mentored junior team members and helped teams stay aligned on quality and delivery goals.
+- Used Java and Kotlin.
+- Mentored junior team members and helped teams align on quality goals.
 
 ### Quality Engineer · Cellulant
 
@@ -71,7 +72,7 @@ _Project stack: Go_
 ## Skills
 
 **Languages**  
-Python, Go, Ruby, Elixir, Java, Rust, JavaScript, TypeScript, SQL, HTML, CSS
+Python, Go, Ruby, Elixir, Java, Kotlin, Scala, Groovy, Rust, JavaScript, TypeScript, SQL, HTML, CSS
 
 **Frameworks**  
 Sinatra, Phoenix, Flask, Rails, Node.js

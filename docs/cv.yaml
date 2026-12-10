@@ -37,7 +37,7 @@ experience:
     end: Nov 2022
     highlights:
       - Delivered automated testing for mobile and backend systems, cutting regression testing time by 30%.
-      - Implemented maintainable automated tests with the Spock framework.
+      - Wrote automated tests in Groovy, Java and Kotlin with the Spock framework.
   - title: Software Engineer
     company: Freelance
     start: Jun 2020
@@ -56,7 +56,8 @@ experience:
     end: Jun 2017
     highlights:
       - Ran manual, functional and regression testing of B2B and consumer mobile payment platforms in 5+ African countries.
-      - Mentored junior team members and helped teams stay aligned on quality and delivery goals.
+      - Used Java and Kotlin.
+      - Mentored junior team members and helped teams align on quality goals.
   - title: Quality Engineer
     company: Cellulant
     start: Nov 2011
@@ -90,6 +91,9 @@ skills:
     - Ruby
     - Elixir
     - Java
+    - Kotlin
+    - Scala
+    - Groovy
     - Rust
     - JavaScript
     - TypeScript
