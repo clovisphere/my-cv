@@ -1,7 +1,7 @@
 # Clovis Mugaruka's CV: the base of this project and its only example. Keep it.
 
 name: Clovis Mugaruka
-headline: Software Engineer · Backend & Test Automation
+headline: Software Engineer · Backend & Automation
 summary: >-
   Software Engineer with 10+ years of experience spanning backend architecture, quality engineering, and
   high-reliability payments platforms. Proven track record of building scalable systems and eliminating manual toil
@@ -29,7 +29,7 @@ experience:
     start: Nov 2022
     end: May 2023
     highlights:
-      - Built and maintained automated test suites with Selenium and Ruby.
+      - Wrote Ruby/Selenium tests with the engineering team on Upwork's in-house framework.
       - Designed Jenkins CI/CD pipelines for distributed teams.
   - title: Senior Software Engineer in Test
     company: Tala
@@ -37,7 +37,7 @@ experience:
     end: Nov 2022
     highlights:
       - Delivered automated testing for mobile and backend systems, cutting regression testing time by 30%.
-      - Wrote automated tests in Groovy, Java and Kotlin with the Spock framework.
+      - Wrote tests in Groovy (Spock), Java and Kotlin on an in-house framework that also used Scala.
   - title: Software Engineer
     company: Freelance
     start: Jun 2020
@@ -80,7 +80,7 @@ projects:
       - Python/Flask
   - name: Alice
     url: https://github.com/clovisphere/alice
-    description: a Go service connecting KRA and M-Pesa for tax payments and record keeping.
+    description: a Go service linking KRA and M-Pesa for tax payments.
     stack:
       - Go
 
