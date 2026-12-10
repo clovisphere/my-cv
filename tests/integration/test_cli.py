@@ -21,7 +21,7 @@ def built(monkeypatch):
     """Stand in for the real build, so a test can name the base CV without writing into docs/."""
     sources = []
 
-    def stub(source, preview=None):
+    def stub(source, preview=None, ats=False):
         sources.append(source)
         return source.with_suffix(".pdf")
 
@@ -213,8 +213,9 @@ def test_base_cv_however_named_is_built_as_itself(tmp_path, project, built, path
         ("CV.yml", "docs/CV.yml"),
         ("cv.yml", "DOCS/cv.yml"),
         ("cv.yml", "alias/cv.yml"),
+        ("cv.ats.yaml", "docs/cv.ats.yaml"),
     ],
-    ids=[".yml", "other case", "folder in other case", "linked folder"],
+    ids=[".yml", "other case", "folder in other case", "linked folder", "the one-column copy"],
 )
 def test_another_cv_never_writes_the_base_outputs(tmp_path, project, capsys, filename, path):
     use_own_email(Path(shutil.copy(BASE, project.parent / filename)))

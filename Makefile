@@ -6,6 +6,8 @@
 
 CV      ?= docs/cv.yaml
 PREVIEW := docs/cv.png
+# The base CV also gets the one-column PDF; ATS=--ats asks for it with any other.
+ATS     ?= $(if $(filter docs/cv.yaml,$(CV)),--ats)
 # Recipes read CV from the shell, in quotes, so a path with spaces stays one argument.
 export CV
 
@@ -46,7 +48,7 @@ install:
 ## build: 🏗️  Build docs/cv.yaml (or CV=path) and docs/cv.png (or PREVIEW=path).
 build:
 	@echo "🏗️  Building the CV..."
-	@uv run --locked cv build "$$CV" --preview "$(PREVIEW)"
+	@uv run --locked cv build "$$CV" --preview "$(PREVIEW)" $(ATS)
 	@echo "✅ Done"
 
 # One recipe, not prerequisites, so the build always finishes first (even with make -j).

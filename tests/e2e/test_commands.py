@@ -13,9 +13,9 @@ from pypdf import PdfReader
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "docs" / "cv.yaml"
 # What a build of another CV must leave alone.
-TRACKED = [ROOT / "docs" / name for name in ("cv.yaml", "cv.html", "cv.pdf", "cv.md", "cv.png")]
+TRACKED = [ROOT / "docs" / name for name in ("cv.yaml", "cv.html", "cv.pdf", "cv.md", "cv.png", "cv.ats.pdf")]
 # Settings an outer `make` passes down (`make test LEVEL=e2e` passes LEVEL), which would change the inner one.
-MAKE_SETTINGS = ["MAKEFLAGS", "MFLAGS", "MAKELEVEL", "MAKEOVERRIDES", "CV", "PREVIEW", "LEVEL", "ARGS"]
+MAKE_SETTINGS = ["MAKEFLAGS", "MFLAGS", "MAKELEVEL", "MAKEOVERRIDES", "CV", "PREVIEW", "ATS", "LEVEL", "ARGS"]
 
 
 def tool(name):
@@ -71,6 +71,13 @@ def test_init_edit_build(folder):
         assert source.with_suffix(suffix).stat().st_size > 0, suffix
     assert len(PdfReader(source.with_suffix(".pdf")).pages) == 1
     assert "jane@example.test" in source.with_suffix(".md").read_text(encoding="utf-8")
+
+
+def test_build_with_ats_adds_a_one_column_pdf(folder):
+    source = new_cv(folder)
+    built = cv("build", str(source), "--ats")
+    assert built.returncode == 0, built.stderr
+    assert len(PdfReader(source.with_suffix(".ats.pdf")).pages) == 1
 
 
 def test_build_of_the_unedited_starter_fails(folder):

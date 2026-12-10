@@ -75,7 +75,7 @@ def _overflow_message(overflowing: list[list[str]]) -> str:
     )
 
 
-def print_page(html: Path, pdf: Path, preview: Path | None) -> None:
+def print_page(html: Path, pdf: Path, preview: Path | None = None, markdown: bool = True) -> None:
     """Write `pdf` from `html`, with Markdown beside it and a preview image if asked; fail if content overflows."""
     with sync_playwright() as playwright:
         try:
@@ -93,7 +93,8 @@ def print_page(html: Path, pdf: Path, preview: Path | None) -> None:
         if overflowing:
             raise CVError(_overflow_message(overflowing))
         page.pdf(path=str(pdf), format="A4", print_background=True, prefer_css_page_size=True)
-        pdf.with_suffix(".md").write_text(page.evaluate(MARKDOWN), encoding="utf-8")
+        if markdown:
+            pdf.with_suffix(".md").write_text(page.evaluate(MARKDOWN), encoding="utf-8")
         browser.close()
 
     if not preview:

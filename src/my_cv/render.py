@@ -49,9 +49,9 @@ def favicon(name: str) -> str:
     return "data:image/svg+xml," + quote(svg, safe="")
 
 
-def render(cv: CV) -> str:
+def render(cv: CV, template: str = "template.html.j2") -> str:
     """The CV as a complete HTML page."""
-    return _environment.get_template("template.html.j2").render(cv=cv, favicon=favicon(cv.name))
+    return _environment.get_template(template).render(cv=cv, favicon=favicon(cv.name))
 
 
 def _swap_in(moves: list[tuple[Path, Path]], backup: Path) -> None:
@@ -74,9 +74,10 @@ def _swap_in(moves: list[tuple[Path, Path]], backup: Path) -> None:
         raise
 
 
-def output_paths(source: Path) -> list[Path]:
-    """The HTML, PDF and Markdown files that building `source` writes."""
-    return [source.with_suffix(suffix) for suffix in (".html", ".pdf", ".md")]
+def output_paths(source: Path, ats: bool = False) -> list[Path]:
+    """The HTML, PDF and Markdown files that building `source` writes, and the one-column PDF if asked."""
+    suffixes = [".html", ".pdf", ".md"] + ([".ats.pdf"] if ats else [])
+    return [source.with_suffix(suffix) for suffix in suffixes]
 
 
 def same_file_key(path: Path) -> str:
@@ -98,13 +99,15 @@ def _check_preview(preview: Path, source: Path, outputs: list[Path]) -> None:
             raise CVError(f"{refused}: this build writes {output.name} there. Choose another path.")
 
 
-def build(source: Path, preview: Path | None = None) -> Path:
-    """Write HTML, PDF and Markdown beside `source`, and a preview if asked; return the PDF path.
+def build(source: Path, preview: Path | None = None, ats: bool = False) -> Path:
+    """Write HTML, PDF and Markdown beside `source`; return the PDF path.
+
+    `preview` also saves a picture of the page, and `ats` a one-column PDF for applicant tracking systems.
 
     Earlier outputs stay as they were unless every file is made.
     """
     cv = load(source)
-    targets = output_paths(source)
+    targets = output_paths(source, ats)
     for target in targets:
         # A source that is a link, say j.yaml to j.md, can be one of its own outputs.
         if same_file_key(target) == same_file_key(source):
@@ -127,7 +130,14 @@ def build(source: Path, preview: Path | None = None) -> Path:
             pdf = page.with_suffix(".pdf")
             image = work / "preview.png" if preview else None
             print_page(page, pdf, image)
-            made = [page, pdf, pdf.with_suffix(".md")] + ([image] if image else [])
+            made = [page, pdf, pdf.with_suffix(".md")]
+            if ats:
+                column = work / "one-column.html"
+                column.write_text(render(cv, "ats.html.j2"), encoding="utf-8")
+                made.append(column.with_suffix(".pdf"))
+                print_page(column, made[-1], markdown=False)
+            if image:
+                made.append(image)
             backup = work / "earlier"
             backup.mkdir()
             _swap_in(list(zip(made, targets, strict=True)), backup)
