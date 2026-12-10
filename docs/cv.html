@@ -17,29 +17,29 @@
   }
   a { color: inherit; text-decoration: none; }
   main, aside { height: 297mm; overflow: hidden; }
-  main { width: 142mm; padding: 12mm 8mm 9mm 12mm; }
+  main { width: 142mm; padding: 9mm 8mm 6mm 12mm; font-size: 8.9pt; line-height: 1.29; }
   aside { width: 68mm; padding: 13mm 7mm 9mm 7mm; background: var(--tint); font-size: 9.4pt; }
 
-  h1 { font-size: 28pt; line-height: 1.1; color: var(--strong); letter-spacing: -0.01em; }
-  .headline { margin-top: 1.2mm; font-size: 12.5pt; font-weight: 500; color: var(--accent); }
-  .profile { margin-top: 3.6mm; }
+  h1 { font-size: 24pt; line-height: 1.1; color: var(--strong); letter-spacing: -0.01em; }
+  .headline { margin-top: 0.6mm; font-size: 11.5pt; font-weight: 500; color: var(--accent); }
+  .profile { margin-top: 1.8mm; }
   h2 {
     margin: 6mm 0 2.4mm; padding-bottom: 0.8mm; border-bottom: 0.3mm solid #99d5cd;
     font-size: 10.2pt; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent);
   }
   aside h2:first-child { margin-top: 0; }
 
-  .role { margin-top: 2mm; }
+  .role { margin-top: 1.1mm; }
   h2 + .role { margin-top: 0; }
   .title { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
-  h3 { font-size: 10.4pt; color: var(--strong); }
+  h3 { font-size: 9.4pt; color: var(--strong); }
   .org { font-weight: 400; color: var(--accent); }
-  .dates { flex: none; display: grid; grid-template-columns: 15.5mm 3.5mm 14.3mm; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 9.2pt; color: var(--muted); }
-  ul { margin-top: 0.5mm; padding-left: 3.6mm; }
-  li { margin-top: 0.35mm; }
+  .dates { flex: none; display: grid; grid-template-columns: 15.5mm 3.5mm 14.3mm; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 8.7pt; color: var(--muted); }
+  ul { margin-top: 0.2mm; padding-left: 3.6mm; }
+  li { margin-top: 0.1mm; }
   li::marker { color: var(--accent); }
-  .client { margin-top: 1.3mm; }
-  main h2 { margin-top: 4.2mm; margin-bottom: 2mm; }
+  .client { margin-top: 0.8mm; }
+  main h2 { margin-top: 2.4mm; margin-bottom: 1.2mm; }
   h2 + .client { margin-top: 0; }
   .client b { color: var(--strong); }
   .stack { display: block; color: var(--accent); white-space: nowrap; }
@@ -56,84 +56,97 @@
 <main data-fit="main column">
   <h1>Clovis Mugaruka</h1>
   <p class="headline">Software Engineer · Backend &amp; Test Automation</p>
-  <p class="profile">Software Engineer with 10+ years of experience spanning backend architecture, quality engineering, and high-reliability payments platforms. Proven track record of building scalable systems and eliminating manual toil through automation, grounded in a product-first mindset that questions why before engineering how.</p>
+  <p class="profile">Software Engineer with 10+ years of experience spanning backend engineering, quality automation, and high-reliability payments platforms. Experienced in building backend systems, integrating payment services, and eliminating manual toil through automation. Brings a product-first mindset to engineering, questioning why before deciding how, and choosing technologies to fit the problem.</p>
 
   <h2>Experience</h2>
 
   <section class="role">
     <div class="title"><h3>Software Engineer <span class="org">· Freelance</span></h3><span class="dates"><span data-fit="dates">Jan 2025</span> <span data-fit="dates">–</span> <span data-fit="dates">Present</span></span></div>
     <ul>
-      <li>Build backend services and integrations, choosing the technology to fit the problem.</li>
-      <li>Automate workflows to remove repetitive work.</li>
-      <li>Consult on loosely defined problems and turn them into practical solutions.</li>
+      <li>Build backend services and integrations, choosing technologies that fit the problem.</li>
+      <li>Automate workflows to eliminate repetitive work and reduce manual overhead.</li>
+      <li>Translate loosely defined problems into practical, maintainable software solutions.</li>
     </ul>
   </section>
 
   <section class="role">
-    <div class="title"><h3>Career break <span class="org">· Health and well-being</span></h3><span class="dates"><span data-fit="dates">May 2023</span> <span data-fit="dates">–</span> <span data-fit="dates">Dec 2024</span></span></div>
+    <div class="title"><h3>Career Break <span class="org">· Health and Well-being</span></h3><span class="dates"><span data-fit="dates">May 2023</span> <span data-fit="dates">–</span> <span data-fit="dates">Dec 2024</span></span></div>
   </section>
 
   <section class="role">
     <div class="title"><h3>QA Automation Engineer <span class="org">· Upwork</span></h3><span class="dates"><span data-fit="dates">Nov 2022</span> <span data-fit="dates">–</span> <span data-fit="dates">May 2023</span></span></div>
     <ul>
-      <li>Built and maintained automated test suites with Selenium and Ruby.</li>
-      <li>Designed Jenkins CI/CD pipelines for distributed teams.</li>
+      <li>Built and maintained automated test suites using Ruby and Selenium within Upwork&#39;s in-house testing framework.</li>
+      <li>Designed Jenkins CI/CD pipelines supporting distributed engineering teams.</li>
+      <li>Collaborated with engineers to improve test automation and software delivery workflows.</li>
     </ul>
   </section>
 
   <section class="role">
     <div class="title"><h3>Senior Software Engineer in Test <span class="org">· Tala</span></h3><span class="dates"><span data-fit="dates">Apr 2021</span> <span data-fit="dates">–</span> <span data-fit="dates">Nov 2022</span></span></div>
     <ul>
-      <li>Delivered automated testing for mobile and backend systems, cutting regression testing time by 30%.</li>
-      <li>Implemented maintainable automated tests with the Spock framework.</li>
+      <li>Delivered automated testing for mobile and backend systems, reducing regression testing time by 30%.</li>
+      <li>Developed maintainable automated tests using Groovy and the Spock framework.</li>
+      <li>Worked with Java, Kotlin, and an in-house testing framework incorporating Scala.</li>
     </ul>
+  </section>
+
+  <section class="role">
+    <div class="title"><h3>Software Engineer <span class="org">· Freelance</span></h3><span class="dates"><span data-fit="dates">Jun 2020</span> <span data-fit="dates">–</span> <span data-fit="dates">Apr 2021</span></span></div>
   </section>
 
   <section class="role">
     <div class="title"><h3>Quality Engineer <span class="org">· JUMO.WORLD</span></h3><span class="dates"><span data-fit="dates">Jul 2017</span> <span data-fit="dates">–</span> <span data-fit="dates">Jun 2020</span></span></div>
     <ul>
-      <li>Designed and developed a Python performance testing framework using Locust and JMeter.</li>
-      <li>Automated complex user scenarios to improve test coverage.</li>
-      <li>Helped uncover bottlenecks and improve visibility into scalability and reliability.</li>
+      <li>Designed and developed a Python-based performance testing framework using Locust and JMeter.</li>
+      <li>Automated complex user scenarios to improve test coverage and testing efficiency.</li>
+      <li>Collaborated with engineering teams to uncover performance bottlenecks and improve visibility into system scalability and reliability across a financial platform operating in 4+ African and Asian countries.</li>
     </ul>
   </section>
 
   <section class="role">
     <div class="title"><h3>Senior Quality Engineer <span class="org">· Cellulant</span></h3><span class="dates"><span data-fit="dates">Jan 2015</span> <span data-fit="dates">–</span> <span data-fit="dates">Jun 2017</span></span></div>
     <ul>
-      <li>Ran manual, functional and regression testing of B2B and consumer mobile payment platforms across regional markets.</li>
-      <li>Mentored junior team members and helped teams stay aligned on quality and delivery goals.</li>
+      <li>Conducted functional, manual, and regression testing of B2B and consumer mobile payment platforms across 5+ African countries.</li>
+      <li>Used Java and Kotlin in quality engineering activities.</li>
+      <li>Mentored junior team members and helped teams align on quality and delivery goals.</li>
     </ul>
   </section>
 
   <section class="role">
     <div class="title"><h3>Quality Engineer <span class="org">· Cellulant</span></h3><span class="dates"><span data-fit="dates">Nov 2011</span> <span data-fit="dates">–</span> <span data-fit="dates">Jan 2015</span></span></div>
+    <ul>
+      <li>Contributed to quality assurance for payment platforms, building a foundation in software testing, system reliability, and engineering practices.</li>
+    </ul>
   </section>
 
-  <h2>Selected client work</h2>
-  <p class="client"><b><a href="https://onelynk.io">OneLynk</a></b>: a bulk SMS platform for contacts, campaign scheduling and delivery tracking.<span class="stack" data-fit="project stack">Project stack: Ruby/Sinatra, HTMX</span></p>
-  <p class="client"><b><a href="https://chezacash.com">ChezaCash</a></b>: built Aurora and Astra, services handling M-Pesa deposits, withdrawals and payment confirmations.<span class="stack" data-fit="project stack">Project stack: Ruby/Sinatra, Python/Flask</span></p>
-  <p class="client"><b><a href="https://github.com/clovisphere/alice">Alice</a></b>: a service connecting KRA and M-Pesa for tax payments and record keeping.<span class="stack" data-fit="project stack">Project stack: Go</span></p>
+  <h2>Relevant Projects</h2>
+  <p class="client"><b><a href="https://onelynk.io">OneLynk</a></b>: A bulk SMS platform for contact management, campaign scheduling, and message delivery tracking.<span class="stack" data-fit="project stack">Technology: Ruby, Sinatra, HTMX, TypeScript, JavaScript, Node.js, PostgreSQL</span></p>
+  <p class="client"><b><a href="https://chezacash.com">ChezaCash</a></b>: Built Aurora and Astra, backend services responsible for handling M-Pesa deposits, withdrawals, and payment confirmations.<span class="stack" data-fit="project stack">Technology: Ruby, Sinatra, Python, Flask, SQL, Docker, Linux, Git</span></p>
+  <p class="client"><b><a href="https://github.com/clovisphere/alice">Alice</a></b>: A Go service connecting KRA and M-Pesa to facilitate tax payments and record keeping.<span class="stack" data-fit="project stack">Technology: Go</span></p>
 </main>
 
 <aside data-fit="sidebar">
   <h2>Contact</h2>
   <p class="contact" data-fit="email"><a href="mailto:clovis.mugaruka@gmail.com">clovis.mugaruka@gmail.com</a></p>
   <p class="contact" data-fit="website"><a href="https://www.clovisphere.com">www.clovisphere.com</a></p>
+  <p class="contact" data-fit="github"><a href="https://github.com/clovisphere">github.com/clovisphere</a></p>
 
-  <h2>Skills</h2>
-  <p class="group"><b>Languages</b>Python, Go, Ruby, Elixir</p>
+  <h2>Technical Skills</h2>
+  <p class="group"><b>Languages</b>Python, Ruby, Go, Elixir, Clojure</p>
   <p class="group"><b>Frameworks</b>Sinatra, Phoenix, Flask, Rails</p>
-  <p class="group"><b>Testing</b>k6, Locust, Playwright, Selenium</p>
+  <p class="group"><b>Testing &amp; Performance</b>k6, Locust, Playwright, Selenium, JMeter, Spock</p>
   <p class="group"><b>CI/CD</b>GitHub Actions, GitLab CI/CD, Jenkins</p>
+  <p class="group"><b>Databases</b>PostgreSQL, MySQL, SQLite</p>
+  <p class="group"><b>Infrastructure &amp; Tools</b>Linux, Docker, Kubernetes, Git, Jira</p>
 
-  <h2>Projects</h2>
-  <p class="group"><b><a href="https://github.com/clovisphere/omar">Omar</a></b>Open-source AI assistant for spiritual and philosophical questions. Python, Google ADK.</p>
-  <p class="group"><b><a href="https://github.com/clovisphere/algebraconda">Algebraconda</a></b>Snake meets mental arithmetic.</p>
+  <h2>Open Source Projects</h2>
+  <p class="group"><b><a href="https://github.com/clovisphere/omar">Omar</a></b>An open-source AI assistant for exploring spiritual and philosophical questions. Built with Python and Google ADK.</p>
+  <p class="group"><b><a href="https://github.com/clovisphere/algebraconda">Algebraconda</a></b>Snake meets mental arithmetic: an open-source project combining gameplay with mental arithmetic.</p>
 
-  <h2>Talks · 2019</h2>
-  <p class="group"><b>Nairobi Tech Week, 4th edition</b>Performance testing workshop.</p>
-  <p class="group"><b>Quality Engineer Meetup</b>API testing fundamentals.</p>
+  <h2>Talks &amp; Community · 2019</h2>
+  <p class="group"><b>Nairobi Tech Week · 4th Edition</b>Delivered a performance testing workshop.</p>
+  <p class="group"><b>Quality Engineer Meetup</b>Presented API testing fundamentals.</p>
 
   <h2>Education</h2>
   <p class="group"><b>Bachelor of Science in Software Engineering</b>University of Eastern Africa, Baraton<br>2007 – 2011</p>

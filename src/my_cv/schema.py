@@ -54,7 +54,7 @@ def _check_url(value: str) -> str:
 
 def _check_website(value: str) -> str:
     if "://" in value:
-        raise ValueError("write the website without http:// or https://")
+        raise ValueError("write the address without http:// or https://")
     return value
 
 
@@ -93,10 +93,11 @@ class _Model(BaseModel):
 
 
 class Contact(_Model):
-    """How to reach the person; the website has no scheme."""
+    """How to reach the person; the website and GitHub address have no scheme."""
 
     email: Text
     website: Website | None = None
+    github: Website | None = None
 
 
 class Role(_Model):

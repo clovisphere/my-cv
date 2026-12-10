@@ -2,9 +2,9 @@
 
 Software Engineer · Backend & Test Automation
 
-Software Engineer with 10+ years of experience spanning backend architecture, quality engineering, and high-reliability payments platforms. Proven track record of building scalable systems and eliminating manual toil through automation, grounded in a product-first mindset that questions why before engineering how.
+Software Engineer with 10+ years of experience spanning backend engineering, quality automation, and high-reliability payments platforms. Experienced in building backend systems, integrating payment services, and eliminating manual toil through automation. Brings a product-first mindset to engineering, questioning why before deciding how, and choosing technologies to fit the problem.
 
-[clovis.mugaruka@gmail.com](mailto:clovis.mugaruka@gmail.com) · [www.clovisphere.com](https://www.clovisphere.com)
+[clovis.mugaruka@gmail.com](mailto:clovis.mugaruka@gmail.com) · [www.clovisphere.com](https://www.clovisphere.com) · [github.com/clovisphere](https://github.com/clovisphere)
 
 ## Experience
 
@@ -12,11 +12,11 @@ Software Engineer with 10+ years of experience spanning backend architecture, qu
 
 _Jan 2025 – Present_
 
-- Build backend services and integrations, choosing the technology to fit the problem.
-- Automate workflows to remove repetitive work.
-- Consult on loosely defined problems and turn them into practical solutions.
+- Build backend services and integrations, choosing technologies that fit the problem.
+- Automate workflows to eliminate repetitive work and reduce manual overhead.
+- Translate loosely defined problems into practical, maintainable software solutions.
 
-### Career break · Health and well-being
+### Career Break · Health and Well-being
 
 _May 2023 – Dec 2024_
 
@@ -24,75 +24,90 @@ _May 2023 – Dec 2024_
 
 _Nov 2022 – May 2023_
 
-- Built and maintained automated test suites with Selenium and Ruby.
-- Designed Jenkins CI/CD pipelines for distributed teams.
+- Built and maintained automated test suites using Ruby and Selenium within Upwork's in-house testing framework.
+- Designed Jenkins CI/CD pipelines supporting distributed engineering teams.
+- Collaborated with engineers to improve test automation and software delivery workflows.
 
 ### Senior Software Engineer in Test · Tala
 
 _Apr 2021 – Nov 2022_
 
-- Delivered automated testing for mobile and backend systems, cutting regression testing time by 30%.
-- Implemented maintainable automated tests with the Spock framework.
+- Delivered automated testing for mobile and backend systems, reducing regression testing time by 30%.
+- Developed maintainable automated tests using Groovy and the Spock framework.
+- Worked with Java, Kotlin, and an in-house testing framework incorporating Scala.
+
+### Software Engineer · Freelance
+
+_Jun 2020 – Apr 2021_
 
 ### Quality Engineer · JUMO.WORLD
 
 _Jul 2017 – Jun 2020_
 
-- Designed and developed a Python performance testing framework using Locust and JMeter.
-- Automated complex user scenarios to improve test coverage.
-- Helped uncover bottlenecks and improve visibility into scalability and reliability.
+- Designed and developed a Python-based performance testing framework using Locust and JMeter.
+- Automated complex user scenarios to improve test coverage and testing efficiency.
+- Collaborated with engineering teams to uncover performance bottlenecks and improve visibility into system scalability and reliability across a financial platform operating in 4+ African and Asian countries.
 
 ### Senior Quality Engineer · Cellulant
 
 _Jan 2015 – Jun 2017_
 
-- Ran manual, functional and regression testing of B2B and consumer mobile payment platforms across regional markets.
-- Mentored junior team members and helped teams stay aligned on quality and delivery goals.
+- Conducted functional, manual, and regression testing of B2B and consumer mobile payment platforms across 5+ African countries.
+- Used Java and Kotlin in quality engineering activities.
+- Mentored junior team members and helped teams align on quality and delivery goals.
 
 ### Quality Engineer · Cellulant
 
 _Nov 2011 – Jan 2015_
 
-## Selected client work
+- Contributed to quality assurance for payment platforms, building a foundation in software testing, system reliability, and engineering practices.
 
-**[OneLynk](https://onelynk.io)**: a bulk SMS platform for contacts, campaign scheduling and delivery tracking.  
-_Project stack: Ruby/Sinatra, HTMX_
+## Relevant Projects
 
-**[ChezaCash](https://chezacash.com)**: built Aurora and Astra, services handling M-Pesa deposits, withdrawals and payment confirmations.  
-_Project stack: Ruby/Sinatra, Python/Flask_
+**[OneLynk](https://onelynk.io)**: A bulk SMS platform for contact management, campaign scheduling, and message delivery tracking.  
+_Technology: Ruby, Sinatra, HTMX, TypeScript, JavaScript, Node.js, PostgreSQL_
 
-**[Alice](https://github.com/clovisphere/alice)**: a service connecting KRA and M-Pesa for tax payments and record keeping.  
-_Project stack: Go_
+**[ChezaCash](https://chezacash.com)**: Built Aurora and Astra, backend services responsible for handling M-Pesa deposits, withdrawals, and payment confirmations.  
+_Technology: Ruby, Sinatra, Python, Flask, SQL, Docker, Linux, Git_
 
-## Skills
+**[Alice](https://github.com/clovisphere/alice)**: A Go service connecting KRA and M-Pesa to facilitate tax payments and record keeping.  
+_Technology: Go_
+
+## Technical Skills
 
 **Languages**  
-Python, Go, Ruby, Elixir
+Python, Ruby, Go, Elixir, Clojure
 
 **Frameworks**  
 Sinatra, Phoenix, Flask, Rails
 
-**Testing**  
-k6, Locust, Playwright, Selenium
+**Testing & Performance**  
+k6, Locust, Playwright, Selenium, JMeter, Spock
 
 **CI/CD**  
 GitHub Actions, GitLab CI/CD, Jenkins
 
-## Projects
+**Databases**  
+PostgreSQL, MySQL, SQLite
+
+**Infrastructure & Tools**  
+Linux, Docker, Kubernetes, Git, Jira
+
+## Open Source Projects
 
 **[Omar](https://github.com/clovisphere/omar)**  
-Open-source AI assistant for spiritual and philosophical questions. Python, Google ADK.
+An open-source AI assistant for exploring spiritual and philosophical questions. Built with Python and Google ADK.
 
 **[Algebraconda](https://github.com/clovisphere/algebraconda)**  
-Snake meets mental arithmetic.
+Snake meets mental arithmetic: an open-source project combining gameplay with mental arithmetic.
 
-## Talks · 2019
+## Talks & Community · 2019
 
-**Nairobi Tech Week, 4th edition**  
-Performance testing workshop.
+**Nairobi Tech Week · 4th Edition**  
+Delivered a performance testing workshop.
 
 **Quality Engineer Meetup**  
-API testing fundamentals.
+Presented API testing fundamentals.
 
 ## Education
 

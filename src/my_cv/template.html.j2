@@ -17,29 +17,29 @@
   }
   a { color: inherit; text-decoration: none; }
   main, aside { height: 297mm; overflow: hidden; }
-  main { width: 142mm; padding: 12mm 8mm 9mm 12mm; }
+  main { width: 142mm; padding: 9mm 8mm 6mm 12mm; font-size: 8.9pt; line-height: 1.29; }
   aside { width: 68mm; padding: 13mm 7mm 9mm 7mm; background: var(--tint); font-size: 9.4pt; }
 
-  h1 { font-size: 28pt; line-height: 1.1; color: var(--strong); letter-spacing: -0.01em; }
-  .headline { margin-top: 1.2mm; font-size: 12.5pt; font-weight: 500; color: var(--accent); }
-  .profile { margin-top: 3.6mm; }
+  h1 { font-size: 24pt; line-height: 1.1; color: var(--strong); letter-spacing: -0.01em; }
+  .headline { margin-top: 0.6mm; font-size: 11.5pt; font-weight: 500; color: var(--accent); }
+  .profile { margin-top: 1.8mm; }
   h2 {
     margin: 6mm 0 2.4mm; padding-bottom: 0.8mm; border-bottom: 0.3mm solid #99d5cd;
     font-size: 10.2pt; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent);
   }
   aside h2:first-child { margin-top: 0; }
 
-  .role { margin-top: 2mm; }
+  .role { margin-top: 1.1mm; }
   h2 + .role { margin-top: 0; }
   .title { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
-  h3 { font-size: 10.4pt; color: var(--strong); }
+  h3 { font-size: 9.4pt; color: var(--strong); }
   .org { font-weight: 400; color: var(--accent); }
-  .dates { flex: none; display: grid; grid-template-columns: 15.5mm 3.5mm 14.3mm; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 9.2pt; color: var(--muted); }
-  ul { margin-top: 0.5mm; padding-left: 3.6mm; }
-  li { margin-top: 0.35mm; }
+  .dates { flex: none; display: grid; grid-template-columns: 15.5mm 3.5mm 14.3mm; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 8.7pt; color: var(--muted); }
+  ul { margin-top: 0.2mm; padding-left: 3.6mm; }
+  li { margin-top: 0.1mm; }
   li::marker { color: var(--accent); }
-  .client { margin-top: 1.3mm; }
-  main h2 { margin-top: 4.2mm; margin-bottom: 2mm; }
+  .client { margin-top: 0.8mm; }
+  main h2 { margin-top: 2.4mm; margin-bottom: 1.2mm; }
   h2 + .client { margin-top: 0; }
   .client b { color: var(--strong); }
   .stack { display: block; color: var(--accent); white-space: nowrap; }
@@ -80,7 +80,7 @@
 
   <h2>{{ cv.headings.projects }}</h2>
 {% for project in cv.projects %}
-  <p class="client"><b>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</b>: {{ project.description }}{% if project.stack %}<span class="stack" data-fit="project stack">Project stack: {{ project.stack | join(", ") }}</span>{% endif %}</p>
+  <p class="client"><b>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</b>: {{ project.description }}{% if project.stack %}<span class="stack" data-fit="project stack">Technology: {{ project.stack | join(", ") }}</span>{% endif %}</p>
 {% endfor %}
 {% endif %}
 </main>
@@ -90,6 +90,9 @@
   <p class="contact" data-fit="email"><a href="mailto:{{ cv.contact.email }}">{{ cv.contact.email }}</a></p>
 {% if cv.contact.website %}
   <p class="contact" data-fit="website"><a href="https://{{ cv.contact.website }}">{{ cv.contact.website }}</a></p>
+{% endif %}
+{% if cv.contact.github %}
+  <p class="contact" data-fit="github"><a href="https://{{ cv.contact.github }}">{{ cv.contact.github }}</a></p>
 {% endif %}
 {% if cv.strengths %}
 
