@@ -34,7 +34,7 @@ def text(pdf):
 
 def test_main_column_reads_in_order_before_sidebar(text):
     # Name, first and last role, then the client work, all before the sidebar's first heading.
-    order = ["clovis mugaruka", "jan 2025", "nov 2011", "selected client work", "alice", "skills"]
+    order = ["clovis mugaruka", "jan 2025", "nov 2011", "projects", "alice", "skills"]
     positions = [text.index(s) for s in order]
     assert positions == sorted(positions)
 
@@ -47,7 +47,7 @@ CLIENT_WORK = ["onelynk", "chezacash", "alice"]
 
 
 def client_work(text):
-    return text[text.index("selected client work") : text.index("skills")]
+    return text[text.index("projects") : text.index("skills")]
 
 
 def test_client_work_in_order(text):

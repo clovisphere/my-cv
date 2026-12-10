@@ -3,6 +3,7 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
+import pypdfium2
 import pytest
 import yaml
 from pydantic import BaseModel
@@ -400,3 +401,72 @@ def test_missing_browser_names_install_command(tmp_path, monkeypatch):
     with pytest.raises(CVError, match="uv run playwright install chromium"):
         build(source)
     assert sorted(p.name for p in tmp_path.iterdir()) == ["cv.yaml"]
+
+
+def ats_of(pdf):
+    return pdf.with_suffix(".ats.pdf")
+
+
+@pytest.fixture(scope="module")
+def base_ats(tmp_path_factory):
+    source = tmp_path_factory.mktemp("ats") / "cv.yaml"
+    shutil.copy(BASE, source)
+    return ats_of(build(source, ats=True))
+
+
+def lines_of(path):
+    """The PDF's text row by row as it sits on the page, so side-by-side columns would share a row."""
+    page = pypdfium2.PdfDocument(path)[0].get_textpage()
+    rows = {}
+    for index, char in enumerate(page.get_text_range()):
+        if not char.isspace():
+            left, bottom, _, _ = page.get_charbox(index, loose=True)
+            rows.setdefault(round(bottom / 3), []).append((left, char))
+    return ["".join(char for _, char in sorted(row)) for _, row in sorted(rows.items(), reverse=True)]
+
+
+def test_ats_copy_is_one_a4_page_beside_the_usual_outputs(tmp_path):
+    source = write(tmp_path / "jane.yaml", MINIMAL)
+    build(source, ats=True)
+    names = ["jane.ats.pdf", "jane.html", "jane.md", "jane.pdf", "jane.yaml"]
+    assert sorted(p.name for p in tmp_path.iterdir()) == names
+    assert len(PdfReader(tmp_path / "jane.ats.pdf").pages) == 1
+
+
+def test_ats_section_headings_have_their_line_to_themselves(base_ats):
+    headings = load(BASE).headings
+    # Software that reads straight across the page loses a heading that shares its row with other text.
+    rows = [row.casefold() for row in lines_of(base_ats)]
+    for heading in [headings.experience, headings.projects, headings.skills, headings.education]:
+        assert squash(heading) in rows, heading
+    assert squash(load(BASE).contact.email) in "".join(rows[:5])
+
+
+def test_ats_copy_drops_no_text(tmp_path):
+    source = write(tmp_path / "cv.yaml", EVERY_FIELD)
+    built = ats_of(build(source, ats=True))
+    shown = squash(pdf_text(built))
+    missing = []
+    for path, value in text_values(EVERY_FIELD):
+        if path[-1] == "url":
+            found = value.rstrip("/") in pdf_links(built)
+        elif path == ("headings", "contact"):
+            continue  # contacts sit under the name, with no heading
+        else:
+            found = squash(value) in shown
+        if not found:
+            missing.append((".".join(path), value))
+    assert missing == []
+
+
+def test_ats_overflow_keeps_every_earlier_output(tmp_path):
+    source = write(tmp_path / "cv.yaml", MINIMAL)
+    build(source, ats=True)
+    before = {p: p.read_bytes() for p in tmp_path.iterdir() if p != source}
+    # Fits side by side, but not stacked in one column.
+    tall = {**role(1), "highlights": [f"Did thing {i}." for i in range(30)]}
+    write(source, {**MINIMAL, "experience": [tall], "strengths": [f"Strength {i}" for i in range(30)]})
+    build(write(tmp_path / "two-columns.yaml", yaml.safe_load(source.read_text())))
+    with pytest.raises(CVError, match="Cut or shorten content in: one-column page"):
+        build(source, ats=True)
+    assert {p: p.read_bytes() for p in before} == before

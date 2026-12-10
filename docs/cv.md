@@ -12,9 +12,9 @@ Software Engineer with 10+ years of experience spanning backend architecture, qu
 
 _Jan 2025 – Present_
 
-- Build backend services and integrations, choosing the technology to fit the problem.
-- Automate workflows to remove repetitive work.
-- Consult on loosely defined problems and turn them into practical solutions.
+- Build payment and messaging backends with PostgreSQL and SQL.
+- Ship them as Docker containers on Linux, using Git and CI/CD pipelines.
+- Turn loosely defined client problems into practical solutions.
 
 ### Career break · Health and well-being
 
@@ -34,43 +34,47 @@ _Apr 2021 – Nov 2022_
 - Delivered automated testing for mobile and backend systems, cutting regression testing time by 30%.
 - Implemented maintainable automated tests with the Spock framework.
 
+### Software Engineer · Freelance
+
+_Jun 2020 – Apr 2021_
+
 ### Quality Engineer · JUMO.WORLD
 
 _Jul 2017 – Jun 2020_
 
-- Designed and developed a Python performance testing framework using Locust and JMeter.
+- Built a Python performance testing framework (Locust, JMeter) for a platform in 4+ African and Asian countries.
 - Automated complex user scenarios to improve test coverage.
-- Helped uncover bottlenecks and improve visibility into scalability and reliability.
+- Collaborated to uncover scalability and reliability bottlenecks.
 
 ### Senior Quality Engineer · Cellulant
 
 _Jan 2015 – Jun 2017_
 
-- Ran manual, functional and regression testing of B2B and consumer mobile payment platforms across regional markets.
+- Ran manual, functional and regression testing of B2B and consumer mobile payment platforms in 5+ African countries.
 - Mentored junior team members and helped teams stay aligned on quality and delivery goals.
 
 ### Quality Engineer · Cellulant
 
 _Nov 2011 – Jan 2015_
 
-## Selected client work
+## Projects
 
-**[OneLynk](https://onelynk.io)**: a bulk SMS platform for contacts, campaign scheduling and delivery tracking.  
-_Project stack: Ruby/Sinatra, HTMX_
+**[OneLynk](https://onelynk.io)**: a bulk SMS platform with campaign scheduling, delivery tracking and an HTML/CSS front end.  
+_Project stack: Ruby/Sinatra, TypeScript/JavaScript, Node.js, HTMX_
 
 **[ChezaCash](https://chezacash.com)**: built Aurora and Astra, services handling M-Pesa deposits, withdrawals and payment confirmations.  
 _Project stack: Ruby/Sinatra, Python/Flask_
 
-**[Alice](https://github.com/clovisphere/alice)**: a service connecting KRA and M-Pesa for tax payments and record keeping.  
+**[Alice](https://github.com/clovisphere/alice)**: a Go service connecting KRA and M-Pesa for tax payments and record keeping.  
 _Project stack: Go_
 
 ## Skills
 
 **Languages**  
-Python, Go, Ruby, Elixir
+Python, Go, Ruby, Elixir, Java, Rust, JavaScript, TypeScript, SQL, HTML, CSS
 
 **Frameworks**  
-Sinatra, Phoenix, Flask, Rails
+Sinatra, Phoenix, Flask, Rails, Node.js
 
 **Testing**  
 k6, Locust, Playwright, Selenium
@@ -78,7 +82,13 @@ k6, Locust, Playwright, Selenium
 **CI/CD**  
 GitHub Actions, GitLab CI/CD, Jenkins
 
-## Projects
+**Databases**  
+PostgreSQL, MySQL, SQLite
+
+**Tools**  
+Git, Linux, Docker, Kubernetes, Jira
+
+## Open source
 
 **[Omar](https://github.com/clovisphere/omar)**  
 Open-source AI assistant for spiritual and philosophical questions. Python, Google ADK.
