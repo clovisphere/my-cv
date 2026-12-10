@@ -10,7 +10,7 @@
   html, body { width: 210mm; height: 297mm; }
   body {
     overflow: hidden; color: var(--ink);
-    font: 9.4pt/1.32 "Helvetica Neue", Arial, sans-serif;
+    font: 9.2pt/1.28 "Helvetica Neue", Arial, sans-serif;
     font-variant-ligatures: none;
   }
   a { color: inherit; text-decoration: none; }
@@ -38,7 +38,7 @@
 <main data-fit="one-column page">
   <h1>{{ cv.name }}</h1>
   <p class="headline">{{ cv.headline }}</p>
-  <p><a href="mailto:{{ cv.contact.email }}">{{ cv.contact.email }}</a>{% if cv.contact.website %} | <a href="https://{{ cv.contact.website }}">{{ cv.contact.website }}</a>{% endif %}</p>
+  <p><a href="mailto:{{ cv.contact.email }}">{{ cv.contact.email }}</a>{% if cv.contact.website %} | <a href="https://{{ cv.contact.website }}">{{ cv.contact.website }}</a>{% endif %}{% if cv.contact.github %} | <a href="https://{{ cv.contact.github }}">{{ cv.contact.github }}</a>{% endif %}</p>
 {% if cv.summary %}
   <p class="profile">{{ cv.summary }}</p>
 {% endif %}
@@ -69,7 +69,7 @@
 
   <h2>{{ cv.headings.projects }}</h2>
 {% for project in cv.projects %}
-  <p><b>{{ linked(project) }}</b>: {{ project.description }}{% if project.stack %} Project stack: {{ project.stack | join(", ") }}{% endif %}</p>
+  <p><b>{{ linked(project) }}</b>: {{ project.description }}{% if project.stack %} Technology: {{ project.stack | join(", ") }}{% endif %}</p>
 {% endfor %}
 {% endif %}
 {% if cv.strengths %}

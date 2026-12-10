@@ -57,7 +57,7 @@ EVERY_FIELD = {
     "name": "Quinn Fieldwright",
     "headline": "Headline harrier",
     "summary": "Summary sparrow.",
-    "contact": {"email": "quinn@example.test", "website": "quinn.example"},
+    "contact": {"email": "quinn@example.test", "website": "quinn.example", "github": "github.example/quinn"},
     "experience": [
         {
             "title": "Title tern",
@@ -243,7 +243,7 @@ def test_optional_parts_render(tmp_path):
     text = pdf_text(built)
     assert "Tester Jan 2020 – Present" in text
     assert "Plain: No link." in text
-    assert "Project stack" not in text
+    assert "Technology:" not in text
     assert "BSc Uni 2011" in text
     assert pdf_links(built) == {"mailto:jane@example.test", "https://jane.example"}
 
@@ -315,7 +315,7 @@ def test_markdown_structure(every_field):
 def test_lists_and_years_are_joined(every_field):
     text = pdf_text(every_field)
     markdown = every_field.with_suffix(".md").read_text(encoding="utf-8")
-    for shown in ["Project stack: Stork, Stilt", "Skill skua, Skill smew", "2001 – 2004"]:
+    for shown in ["Technology: Stork, Stilt", "Skill skua, Skill smew", "2001 – 2004"]:
         assert shown in text, shown
         assert shown in markdown, shown
 
@@ -338,6 +338,7 @@ def role(i):
         ({"strengths": [f"Strength {i}" for i in range(150)]}, "sidebar"),
         ({"contact": {"email": "a" * (90 - len("@example.test")) + "@example.test"}}, "email"),
         ({"contact": {"email": "jane@example.test", "website": "w" * 86 + ".com"}}, "website"),
+        ({"contact": {"email": "jane@example.test", "github": "g" * 86 + ".com"}}, "github"),
         ({"projects": [{"name": "P", "description": "D", "stack": ["x" * 150]}]}, "project stack"),
     ],
 )

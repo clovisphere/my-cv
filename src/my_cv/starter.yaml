@@ -11,6 +11,7 @@ headline: Your headline, such as Software Engineer
 contact:
   email: you@example.com
   # website: www.example.com        # no http:// or https://
+  # github: github.com/your-name    # the same
 
 # experience:
 #   - title: Software Engineer

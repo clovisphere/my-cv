@@ -34,7 +34,7 @@ def text(pdf):
 
 def test_main_column_reads_in_order_before_sidebar(text):
     # Name, first and last role, then the client work, all before the sidebar's first heading.
-    order = ["clovis mugaruka", "jan 2025", "nov 2011", "projects", "alice", "skills"]
+    order = ["clovis mugaruka", "jan 2025", "nov 2011", "relevant projects", "alice", "technical skills"]
     positions = [text.index(s) for s in order]
     assert positions == sorted(positions)
 
@@ -47,7 +47,7 @@ CLIENT_WORK = ["onelynk", "chezacash", "alice"]
 
 
 def client_work(text):
-    return text[text.index("projects") : text.index("skills")]
+    return text[text.index("relevant projects") : text.index("technical skills")]
 
 
 def test_client_work_in_order(text):
@@ -59,7 +59,7 @@ def test_every_client_project_has_a_stack(text):
     block = client_work(text)
     starts = [block.index(name) for name in CLIENT_WORK]
     for name, start, end in zip(CLIENT_WORK, starts, [*starts[1:], len(block)], strict=True):
-        assert "project stack: " in block[start:end], name
+        assert "technology: " in block[start:end], name
 
 
 def is_profile(uri):
@@ -73,13 +73,13 @@ def is_profile(uri):
     return False
 
 
-def test_contacts_are_email_and_website_without_profiles(pdf, built):
+def test_the_only_profile_linked_is_github(pdf, built):
     uris = {a.get_object()["/A"]["/URI"].rstrip("/") for a in pdf.pages[0].get("/Annots", [])}
     assert {"mailto:clovis.mugaruka@gmail.com", "https://www.clovisphere.com"} <= uris
     # The Markdown keeps each link as written, in its own letter case.
     uris |= set(re.findall(r"\]\(([^)]*)\)", built.with_suffix(".md").read_text(encoding="utf-8")))
-    # Project repositories may link to GitHub; a profile or LinkedIn may not.
-    assert [u for u in uris if is_profile(u)] == []
+    # Project repositories and the GitHub profile may be linked; LinkedIn may not.
+    assert {u.rstrip("/") for u in uris if is_profile(u)} == {"https://github.com/clovisphere"}
 
 
 def test_client_work_is_undated(text):
