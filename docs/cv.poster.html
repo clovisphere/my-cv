@@ -22,8 +22,10 @@
   a { color: inherit; text-decoration: none; }
   h1, h2, .headline, .year { font-family: "Space Grotesk", Arial, sans-serif; }
 
-  header { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 24px; align-items: end; }
-  h1 { font-size: 70px; line-height: 1; letter-spacing: -2px; white-space: nowrap; overflow: hidden; padding-bottom: 12px; }
+  /* A name too wide to sit beside the contacts pushes them onto their own row. */
+  header { flex: none; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-end; }
+  header > div { flex: 0 0 230px; min-width: 0; }
+  h1 { flex: 1 1 auto; min-width: 0; font-size: 70px; line-height: 1; letter-spacing: -2px; overflow: hidden; padding-bottom: 12px; }
   h1 span { display: block; }
   h1 span + span { color: var(--accent); }
   .headline { font-size: 16px; line-height: 1.2; font-weight: 700; }
