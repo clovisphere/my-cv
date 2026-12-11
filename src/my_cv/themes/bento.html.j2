@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ cv.name }} · CV</title>
+<link rel="icon" type="image/svg+xml" href="{{ favicon }}">
+<style>
+{{ font_css("Inter", "Space Grotesk") | safe }}
+  @page { size: A4; margin: 0; }
+  :root { --blue: #3420D8; --lime: #D7F25C; --night: #14121F; --muted: #5A5668; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; overflow: hidden; }
+  body {
+    display: flex; flex-direction: column; gap: 10px; padding: 24px; background: #EFEDE8; color: var(--night);
+    font: 12px/1.4 Inter, Arial, sans-serif; font-variant-ligatures: none;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, .headline, .tagline { font-family: "Space Grotesk", Arial, sans-serif; }
+  .tile { border-radius: 18px; padding: 14px 18px; background: #fff; }
+
+  header { flex: none; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; overflow: hidden; }
+  .intro { display: flex; flex-direction: column; gap: 8px; padding: 18px 22px; background: var(--blue); color: #fff; }
+  h1 { font-size: 44px; line-height: 1.25; letter-spacing: -1.4px; white-space: nowrap; overflow: hidden; margin: -4px 0; }
+  .headline { font-size: 15px; font-weight: 600; color: var(--lime); }
+  .profile { font-size: 12.5px; line-height: 1.45; color: #E4E1FF; }
+  .card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 18px 20px; background: var(--night); color: #fff; }
+  .tagline { font-size: 20px; line-height: 1.15; font-weight: 700; }
+  .tagline span { display: block; }
+  .tagline span:last-child:not(:first-child) { color: var(--lime); }
+  address { font-style: normal; margin-top: auto; font-size: 11.5px; color: var(--lime); }
+  .contact { white-space: nowrap; overflow: hidden; line-height: 1.6; }
+
+  .columns { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 10px; }
+  main, aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow: hidden; }
+  main > *, aside > * { flex: none; }
+  main > :last-child, aside > :last-child { flex-grow: 1; }
+  main > .experience:not(:last-child) { flex-grow: 1; }
+  main > .experience ~ .projects { flex-grow: 0; }
+  h2 { margin-bottom: 6px; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--blue); }
+
+  .role { margin-top: 7px; }
+  h2 + .role { margin-top: 0; }
+  .title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  h3 { font-size: 13px; }
+  .org { font-weight: 600; color: var(--blue); }
+  .quiet h3 { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .quiet .org { font-weight: 400; color: inherit; }
+  .dates { flex: none; white-space: nowrap; font-size: 11.4px; color: var(--muted); }
+  ul { margin-top: 1px; padding-left: 14px; }
+
+  .projects { background: var(--night); color: #E9E7F5; }
+  .projects h2, .projects b { color: var(--lime); }
+  .projects .stack { color: #B4A9FF; white-space: nowrap; }
+  .item { margin-top: 5px; }
+  h2 + .item { margin-top: 0; }
+  .stack { display: block; font-size: 11.4px; color: var(--blue); }
+
+  .group { margin-top: 5px; }
+  h2 + .group { margin-top: 0; }
+  .group > b { display: block; font-size: 11.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 2px; font-size: 11.4px; }
+  .chips span { padding: 0 6px; line-height: 1.45; border-radius: 999px; background: #F1EFFA; }
+  .open { background: var(--lime); }
+  .open h2 { color: var(--night); }
+  .open .item > b, .more .item > b { display: block; }
+  .more h2 ~ h2 { margin-top: 10px; }
+  .plain { list-style: none; padding: 0; }
+</style>
+</head>
+<body>
+{% macro linked(item) %}{% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}{% endmacro %}
+
+<header data-fit="header">
+  <div class="tile intro">
+    <h1 data-fit="header">{{ cv.name }}</h1>
+    <p class="headline">{{ cv.headline }}</p>
+{% if cv.summary %}
+    <p class="profile">{{ cv.summary }}</p>
+{% endif %}
+  </div>
+  <div class="tile card">
+{% if cv.tagline %}
+    <p class="tagline">{% for line in cv.tagline.replace(". ", ".\n").split("\n") %}<span>{{ line }}</span> {% endfor %}</p>
+{% endif %}
+    <address>
+      <p class="contact" data-fit="email"><a href="mailto:{{ cv.contact.email }}">{{ cv.contact.email }}</a></p>
+{% if cv.contact.website %}
+      <p class="contact" data-fit="website"><a href="https://{{ cv.contact.website }}">{{ cv.contact.website }}</a></p>
+{% endif %}
+{% if cv.contact.github %}
+      <p class="contact" data-fit="github"><a href="https://{{ cv.contact.github }}">{{ cv.contact.github }}</a></p>
+{% endif %}
+    </address>
+  </div>
+</header>
+
+<div class="columns">
+<main data-fit="main column">
+{% if cv.experience %}
+  <div class="tile experience">
+    <h2>{{ cv.headings.experience }}</h2>
+{% for role in cv.experience %}
+    <section class="role{% if not role.highlights %} quiet{% endif %}">
+      <div class="title"><h3>{{ role.title }}{% if role.company %} <span class="org">· {{ role.company }}</span>{% endif %}</h3><span class="dates" data-fit="dates">{{ role.start }} – {{ role.end }}</span></div>
+{% if role.highlights %}
+      <ul>
+{% for highlight in role.highlights %}
+        <li>{{ highlight }}</li>
+{% endfor %}
+      </ul>
+{% endif %}
+    </section>
+{% endfor %}
+  </div>
+{% endif %}
+{% if cv.projects %}
+  <div class="tile projects">
+    <h2>{{ cv.headings.projects }}</h2>
+{% for project in cv.projects %}
+    <p class="item"><b>{{ linked(project) }}</b> · {{ project.description }}{% if project.stack %}<span class="stack" data-fit="project stack">{{ project.stack | join(" · ") }}</span>{% endif %}</p>
+{% endfor %}
+  </div>
+{% endif %}
+</main>
+
+<aside data-fit="sidebar">
+{% if cv.strengths %}
+  <div class="tile">
+    <h2>{{ cv.headings.strengths }}</h2>
+    <ul class="plain">
+{% for strength in cv.strengths %}
+      <li>{{ strength }}</li>
+{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+{% if cv.skills %}
+  <div class="tile">
+    <h2>{{ cv.headings.skills }}</h2>
+{% for label, items in cv.skills.items() %}
+    <div class="group"><b>{{ label }}</b><p class="chips">{% for item in items %}<span>{{ item }}</span> {% endfor %}</p></div>
+{% endfor %}
+  </div>
+{% endif %}
+{% if cv.side_projects %}
+  <div class="tile open">
+    <h2>{{ cv.headings.side_projects }}</h2>
+{% for project in cv.side_projects %}
+    <p class="item"><b>{{ linked(project) }}</b>{{ project.description }}{% if project.stack %}<span class="stack">{{ project.stack | join(" · ") }}</span>{% endif %}</p>
+{% endfor %}
+  </div>
+{% endif %}
+{% if cv.talks or cv.education %}
+  <div class="tile more">
+{% if cv.talks %}
+    <h2>{{ cv.headings.talks }}</h2>
+{% for talk in cv.talks %}
+    <p class="item"><b>{{ talk.name }}</b>{{ talk.description or "" }}</p>
+{% endfor %}
+{% endif %}
+{% if cv.education %}
+    <h2>{{ cv.headings.education }}</h2>
+{% for school in cv.education %}
+    <p class="item"><b>{{ school.qualification }}</b>{{ school.school }}{% if school.start or school.end %}, {{ [school.start, school.end] | select | join(" – ") }}{% endif %}</p>
+{% endfor %}
+{% endif %}
+  </div>
+{% endif %}
+</aside>
+</div>
+
+</body>
+</html>

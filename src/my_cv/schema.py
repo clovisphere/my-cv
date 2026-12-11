@@ -163,6 +163,7 @@ class CV(_Model):
     name: Text
     headline: Text
     summary: Text | None = None
+    tagline: Text | None = None
     contact: Contact
     experience: list[Role] = []
     projects: list[Project] = []
