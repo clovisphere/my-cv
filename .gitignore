@@ -10,3 +10,6 @@ __pycache__/
 *-cv.ats.pdf
 *-cv.md
 *-cv.png
+*-cv.*.html
+*-cv.*.pdf
+*-cv.*.png

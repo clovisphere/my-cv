@@ -9,6 +9,7 @@ import yaml
 from pydantic import BaseModel
 from pypdf import PdfReader
 
+from my_cv import render as render_module
 from my_cv.render import build, render
 from my_cv.schema import CV, CVError, load
 
@@ -516,3 +517,31 @@ def test_role_without_company_leaves_no_separator(tmp_path):
 def test_a_name_too_long_for_the_header_is_not_clipped(tmp_path):
     with pytest.raises(CVError, match="header"):
         build(write(tmp_path / "cv.yaml", {**MINIMAL, "name": "Wolfeschlegelsteinhausen" * 3}))
+
+
+def test_theme_writes_beside_base_without_touching_it(tmp_path):
+    source = write(tmp_path / "jane.yaml", MINIMAL)
+    build(source)
+    before = (tmp_path / "jane.pdf").read_bytes()
+    assert build(source, themes=("terminal",)) == tmp_path / "jane.terminal.pdf"
+    assert (tmp_path / "jane.pdf").read_bytes() == before
+    assert (tmp_path / "jane.terminal.html").is_file()
+
+
+def test_one_failing_theme_writes_nothing(tmp_path, monkeypatch):
+    source = write(tmp_path / "jane.yaml", MINIMAL)
+    build(source, themes=("base", "terminal"))
+    before = {p: p.read_bytes() for p in tmp_path.iterdir()}
+    write(source, {**MINIMAL, "headline": "Changed"})
+    before[source] = source.read_bytes()
+    real = render_module.print_page
+
+    def fail_on_terminal(html, *args):
+        if "terminal" in html.name:
+            raise CVError("terminal does not fit")
+        real(html, *args)
+
+    monkeypatch.setattr(render_module, "print_page", fail_on_terminal)
+    with pytest.raises(CVError, match="terminal does not fit"):
+        build(source, themes=("base", "terminal"))
+    assert {p: p.read_bytes() for p in tmp_path.iterdir()} == before
