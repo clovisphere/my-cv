@@ -90,7 +90,7 @@ projects:
       - Sinatra
       - Python
       - Flask
-      - SQL
+      - PostgreSQL
       - Docker
       - Linux
       - Git
@@ -124,6 +124,7 @@ skills:
     - GitLab CI/CD
     - Jenkins
   Databases:
+    - SQL
     - PostgreSQL
     - MySQL
     - SQLite
