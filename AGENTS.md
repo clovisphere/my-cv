@@ -5,7 +5,9 @@ A command-line tool, `cv`, that turns a YAML file into a one-page CV (HTML, PDF 
 | Where | What |
 |---|---|
 | `src/my_cv/schema.py` | What a CV file may contain, and how it's loaded |
-| `src/my_cv/template.html.j2` | The page's HTML and CSS |
+| `src/my_cv/themes/` | One HTML and CSS template per design |
+| `src/my_cv/markdown.html.j2` | The unstyled page the Markdown is written from |
+| `src/my_cv/fonts/` | Bundled fonts and their licenses |
 | `src/my_cv/ats.html.j2` | The one-column page that `cv build --ats` prints |
 | `src/my_cv/render.py` | Rendering, and writing the output files |
 | `src/my_cv/pdf.py` | Printing, Markdown, preview and the overflow check |
@@ -25,8 +27,9 @@ Follow `STYLES.md` for code and writing style. `README.md` describes the command
 - The tool never sorts lists, and never shrinks, clips or drops content to make it fit.
 
 ## Layout rules
-- One A4 page, two columns, teal accent, no photo. The `--ats` copy is the exception: one A4 page, one column, same content.
+- One A4 page, no photo. The `base` design has two columns and a green accent. The `--ats` copy is the exception: one A4 page, one column, same content.
 - Keep text at 8.5pt or larger. If content overflows, tighten spacing or cut content.
+- Keep text extractable in reading order: no wide letter-spacing, and no positioned elements around text.
 - `<main>` comes before `<aside>` in the template so it is read first.
 - Work history dates use three aligned columns: start, dash, end.
 - Keep the `data-fit` attributes in the template (both columns, the contact lines, the dates and the project stacks); the build uses them to catch overflow.

@@ -9,7 +9,7 @@ import yaml
 from pydantic import BaseModel
 from pypdf import PdfReader
 
-from my_cv.render import build
+from my_cv.render import build, render
 from my_cv.schema import CV, CVError, load
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -175,8 +175,8 @@ def test_no_text_is_dropped(request, source):
         for output in shown:
             if path[-1] == "url":
                 found = value.rstrip("/") in links[output]
-            elif path == ("headings", "contact") and output == "Markdown":
-                continue  # contacts sit under the name in Markdown, with no heading
+            elif path == ("headings", "contact"):
+                continue  # contacts sit in the page header and under the name in Markdown, with no heading
             else:
                 found = shown[output].count(squash(value)) >= times[squash(value)]
             if not found:
@@ -225,16 +225,14 @@ def test_minimum_font_size(pdf):
 def test_markdown_matches_pdf(base):
     markdown = base.with_suffix(".md").read_text(encoding="utf-8")
     text = pdf_text(base)
-    heading = load(base.with_suffix(".yaml")).headings.contact
     visible = re.sub(r"\]\([^)]*\)", "]", markdown)  # drop link targets, keep link text
-    assert words(text) - words(visible) == words(heading)  # contacts sit under the name, with no heading
-    assert not words(visible) - words(text)
+    assert words(text) == words(visible)
     assert markdown_links(markdown) == pdf_links(base)
 
 
 def test_minimal_cv(tmp_path):
     built = build(write(tmp_path / "cv.yaml", MINIMAL))
-    assert pdf_text(built).lower() == "jane doe tester contact jane@example.test"
+    assert pdf_text(built).lower() == "jane doe tester jane@example.test"
     markdown = built.with_suffix(".md").read_text(encoding="utf-8")
     assert "jane@example.test" in markdown
     assert "## Experience" not in markdown
@@ -252,7 +250,7 @@ def test_optional_parts_render(tmp_path):
     built = build(write(tmp_path / "cv.yaml", data))
     text = pdf_text(built)
     assert "Tester Jan 2020 – Present" in text
-    assert "Plain: No link." in text
+    assert "Plain · No link." in text
     assert "Technology:" not in text
     assert "BSc Uni 2011" in text
     assert pdf_links(built) == {"mailto:jane@example.test", "https://jane.example"}
@@ -483,9 +481,38 @@ def test_ats_overflow_keeps_every_earlier_output(tmp_path):
     build(source, ats=True)
     before = {p: p.read_bytes() for p in tmp_path.iterdir() if p != source}
     # Fits side by side, but not stacked in one column.
-    tall = {**role(1), "highlights": [f"Did thing {i}." for i in range(30)]}
-    write(source, {**MINIMAL, "experience": [tall], "strengths": [f"Strength {i}" for i in range(30)]})
+    tall = {**role(1), "highlights": [f"Did thing {i}." for i in range(40)]}
+    write(source, {**MINIMAL, "experience": [tall], "strengths": [f"Strength {i}" for i in range(40)]})
     build(write(tmp_path / "two-columns.yaml", yaml.safe_load(source.read_text())))
     with pytest.raises(CVError, match="Cut or shorten content in: one-column page"):
         build(source, ats=True)
     assert {p: p.read_bytes() for p in before} == before
+
+
+def test_page_needs_no_network():
+    html = render(load(BASE))
+    assert "fonts.googleapis" not in html
+    assert "data:font/woff2;base64," in html
+
+
+def test_pdf_uses_the_bundled_fonts(base):
+    # By glyphs, not by file: Chromium may embed a web font without naming it.
+    page = PdfReader(base).pages[0]
+    names = " ".join(str(f.get_object().get("/BaseFont", "")) for f in page["/Resources"]["/Font"].values())
+    assert "Helvetica" not in names and "Arial" not in names, names
+
+
+def test_name_outside_the_bundled_subsets_is_still_text(tmp_path):
+    built = build(write(tmp_path / "cv.yaml", {**MINIMAL, "name": "Жанна Дой"}))
+    assert squash("Жанна Дой") in squash(pdf_text(built))
+
+
+def test_role_without_company_leaves_no_separator(tmp_path):
+    solo = {"title": "Solo", "start": "Jan 2020", "end": "Present"}
+    built = build(write(tmp_path / "cv.yaml", {**MINIMAL, "experience": [solo]}))
+    assert "Solo·" not in squash(pdf_text(built))
+
+
+def test_a_name_too_long_for_the_header_is_not_clipped(tmp_path):
+    with pytest.raises(CVError, match="header"):
+        build(write(tmp_path / "cv.yaml", {**MINIMAL, "name": "Wolfeschlegelsteinhausen" * 3}))

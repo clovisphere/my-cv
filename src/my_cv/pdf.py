@@ -1,10 +1,12 @@
-"""Print a CV page to PDF, with Markdown beside it and an optional preview image."""
+"""Print a CV page to PDF with an optional preview image, and write a page out as Markdown."""
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 import pypdfium2
 from playwright.sync_api import Error as PlaywrightError
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Page, sync_playwright
 
 from my_cv.schema import CVError
 
@@ -75,8 +77,9 @@ def _overflow_message(overflowing: list[list[str]]) -> str:
     )
 
 
-def print_page(html: Path, pdf: Path, preview: Path | None = None, markdown: bool = True) -> None:
-    """Write `pdf` from `html`, with Markdown beside it and a preview image if asked; fail if content overflows."""
+@contextmanager
+def _open(html: Path) -> Iterator[Page]:
+    """`html` open in the print browser."""
     with sync_playwright() as playwright:
         try:
             browser = playwright.chromium.launch()
@@ -89,16 +92,26 @@ def print_page(html: Path, pdf: Path, preview: Path | None = None, markdown: boo
         page.emulate_media(media="print")
         page.goto(html.resolve().as_uri())
         page.evaluate("document.fonts.ready.then(() => true)")
+        yield page
+        browser.close()
+
+
+def print_page(html: Path, pdf: Path, preview: Path | None = None) -> None:
+    """Write `pdf` from `html`, and a preview image if asked; fail if content overflows."""
+    with _open(html) as page:
         overflowing = page.evaluate(OVERFLOWING)
         if overflowing:
             raise CVError(_overflow_message(overflowing))
         page.pdf(path=str(pdf), format="A4", print_background=True, prefer_css_page_size=True)
-        if markdown:
-            pdf.with_suffix(".md").write_text(page.evaluate(MARKDOWN), encoding="utf-8")
-        browser.close()
 
     if not preview:
         return
     document = pypdfium2.PdfDocument(pdf)
     document[0].render(scale=150 / 72).to_pil().save(preview)
     document.close()
+
+
+def write_markdown(html: Path, target: Path) -> None:
+    """Write the page's text to `target` as Markdown."""
+    with _open(html) as page:
+        target.write_text(page.evaluate(MARKDOWN), encoding="utf-8")
