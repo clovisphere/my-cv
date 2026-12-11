@@ -21,6 +21,7 @@ THEMES = {
     "terminal": "themes/terminal.html.j2",
     "poster": "themes/poster.html.j2",
     "bento": "themes/bento.html.j2",
+    "neo-brutalist": "themes/neo-brutalist.html.j2",
 }
 
 FONTS = Path(__file__).parent / "fonts"

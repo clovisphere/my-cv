@@ -91,7 +91,7 @@ uv run cv build path/to/folder/your-name-cv.yaml
 - `PATH` must end in `.yaml` or `.yml`.
 - It replaces the `.html`, `.pdf` and `.md` files that have the same name as your YAML file, in the same folder.
 - A preview image is saved only with `--preview`. Its name must end in `.png`, its folder must already exist, and it can't point to the CV file or to one of the build's other outputs. An existing image there is replaced.
-- `--theme` picks the design: `base` (the default), `terminal`, `poster` or `bento`, or `all` for every one. `base` writes `<name>.pdf`; the others write `<name>.<theme>.pdf` and `<name>.<theme>.html`. `--preview` needs a single theme.
+- `--theme` picks the design: `base` (the default), `terminal`, `poster`, `bento` or `neo-brutalist`, or `all` for every one. `base` writes `<name>.pdf`; the others write `<name>.<theme>.pdf` and `<name>.<theme>.html`. `--preview` needs a single theme.
 - `--ats` also writes `<name>.ats.pdf`: the same content as a one-column A4 page, for job portals and other software that reads straight across the page. If it doesn't fit on one page, the whole build fails.
 - A file that would write over the base CV's outputs (such as `docs/cv.yml`) is refused.
 - Problems such as a missing or invalid file, content that doesn't fit, or a missing print browser end with a message saying what to fix. A failed build leaves your earlier outputs as they were.
