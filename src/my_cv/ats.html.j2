@@ -19,7 +19,7 @@
   .headline { font-size: 11pt; color: var(--accent); }
   .profile { margin-top: 1.6mm; }
   h2 {
-    margin: 2.8mm 0 1.2mm; border-bottom: 0.3mm solid #99d5cd;
+    margin: 2.2mm 0 1.2mm; border-bottom: 0.3mm solid #99d5cd;
     font-size: 10pt; text-transform: uppercase; color: var(--accent);
   }
   .role { margin-top: 1.2mm; }
@@ -29,6 +29,7 @@
   .dates { flex: none; white-space: nowrap; }
   ul { padding-left: 3.6mm; }
   b { color: var(--strong); }
+  .stack { display: block; }
 </style>
 </head>
 <body>
@@ -69,7 +70,7 @@
 
   <h2>{{ cv.headings.projects }}</h2>
 {% for project in cv.projects %}
-  <p><b>{{ linked(project) }}</b>: {{ project.description }}{% if project.stack %} Technology: {{ project.stack | join(", ") }}{% endif %}</p>
+  <p><b>{{ linked(project) }}</b>: {{ project.description }}{% if project.stack %} <span class="stack">Technology: {{ project.stack | join(", ") }}</span>{% endif %}</p>
 {% endfor %}
 {% endif %}
 {% if cv.strengths %}
