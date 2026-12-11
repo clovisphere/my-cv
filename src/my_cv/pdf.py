@@ -107,7 +107,8 @@ def print_page(html: Path, pdf: Path, preview: Path | None = None) -> None:
     if not preview:
         return
     document = pypdfium2.PdfDocument(pdf)
-    document[0].render(scale=150 / 72).to_pil().save(preview)
+    # 120 dpi: sharp enough to review, and small enough to commit.
+    document[0].render(scale=120 / 72).to_pil().save(preview)
     document.close()
 
 

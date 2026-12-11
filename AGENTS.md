@@ -19,8 +19,8 @@ Run `make` to list the commands; `make all` builds the base CV and runs the test
 Follow `STYLES.md` for code and writing style. `README.md` describes the commands and every YAML key; keep it in step with the code.
 
 ## Tool rules
-- Never delete, replace or rename `docs/cv.yaml` or its outputs, `docs/cv.html`, `docs/cv.pdf`, `docs/cv.ats.pdf`, `docs/cv.md` and `docs/cv.png` (the preview, written by `make build`); a build updates the outputs. Another person's CV is added beside them under its own name (`cv init`).
-- `docs/cv.yaml` is the source. Never edit `cv.html`, `cv.pdf`, `cv.ats.pdf`, `cv.md` or `cv.png` by hand: they're generated.
+- Never delete, replace or rename `docs/cv.yaml` or its outputs: `docs/cv.md`, `docs/cv.ats.pdf`, and for each design `docs/cv.html`, `cv.pdf` and `cv.png` (the others add their name, as in `cv.terminal.pdf`). `make build` writes them all. Another person's CV is added beside them under its own name (`cv init`).
+- `docs/cv.yaml` is the source. Never edit its outputs by hand: they're generated.
 - `cv init` writes a blank starter (`src/my_cv/starter.yaml`), never a copy of the base CV, and never overwrites a file; a failed build leaves earlier outputs as they were.
 - A build of any other CV fails while its `contact.email` is still the base CV's or the starter's placeholder.
 - Content lives in YAML and the design in the template. Only `name`, `headline` and `contact.email` are required, and an absent section leaves no heading.
@@ -56,8 +56,8 @@ These content rules apply to `docs/cv.yaml`, not to other people's CVs.
 ## Workflow
 1. For a change to the tool, the layout or a content rule, change the tests first and watch them fail (content rules are in `tests/integration/test_clovis.py`). A wording edit needs no new test: don't add tests that repeat `docs/cv.yaml` back.
 2. Make the change: content in `docs/cv.yaml`, design in the template.
-3. Run `make all`. Tests alone don't update `docs/cv.html`, `docs/cv.pdf`, `docs/cv.md` or `docs/cv.png`.
-4. Look at `docs/cv.png` before reporting that the work is done.
+3. Run `make all`. Tests alone don't update the outputs in `docs/`.
+4. Look at the previews, `docs/cv*.png`, before reporting that the work is done.
 
 ## Testing
 

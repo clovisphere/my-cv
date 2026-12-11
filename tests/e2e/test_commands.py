@@ -13,9 +13,14 @@ from pypdf import PdfReader
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "docs" / "cv.yaml"
 # What a build of another CV must leave alone.
-TRACKED = [ROOT / "docs" / name for name in ("cv.yaml", "cv.html", "cv.pdf", "cv.md", "cv.png", "cv.ats.pdf")]
+THEMED = [
+    f"cv{theme}.{kind}"
+    for theme in ("", ".terminal", ".poster", ".bento", ".neo-brutalist")
+    for kind in ("html", "pdf", "png")
+]
+TRACKED = [ROOT / "docs" / name for name in ("cv.yaml", "cv.md", "cv.ats.pdf", *THEMED)]
 # Settings an outer `make` passes down (`make test LEVEL=e2e` passes LEVEL), which would change the inner one.
-MAKE_SETTINGS = ["MAKEFLAGS", "MFLAGS", "MAKELEVEL", "MAKEOVERRIDES", "CV", "PREVIEW", "ATS", "LEVEL", "ARGS"]
+MAKE_SETTINGS = ["MAKEFLAGS", "MFLAGS", "MAKELEVEL", "MAKEOVERRIDES", "CV", "PREVIEW", "ATS", "LEVEL", "ARGS", "THEMES"]
 
 
 def tool(name):
@@ -134,3 +139,17 @@ def test_make_build_of_another_cv_leaves_the_base_alone(folder):
         "jane-doe-cv.yaml",
         "look here.png",
     ]
+
+
+def test_make_build_of_several_themes_names_each_preview(folder):
+    source = new_cv(folder)
+    preview = folder / "look.png"
+    env = {key: value for key, value in os.environ.items() if key not in MAKE_SETTINGS}
+    before = digests()
+    result = run(tool("make"), "build", f"CV={source}", f"PREVIEW={preview}", "THEMES=base terminal", env=env)
+    assert result.returncode == 0, result.stderr
+    assert digests() == before
+    assert source.with_suffix(".pdf").is_file()
+    assert source.with_suffix(".terminal.pdf").is_file()
+    assert preview.read_bytes().startswith(b"\x89PNG")
+    assert (folder / "look.terminal.png").read_bytes() != preview.read_bytes()
