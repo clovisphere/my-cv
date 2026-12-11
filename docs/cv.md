@@ -68,7 +68,7 @@ _Nov 2011 – Jan 2015_
 _Technology: Ruby, Sinatra, HTMX, TypeScript, JavaScript, Node.js, PostgreSQL_
 
 **[ChezaCash](https://chezacash.com)**: Built Aurora and Astra, backend services responsible for handling M-Pesa deposits, withdrawals, and payment confirmations.  
-_Technology: Ruby, Sinatra, Python, Flask, SQL, Docker, Linux, Git_
+_Technology: Ruby, Sinatra, Python, Flask, PostgreSQL, Docker, Linux, Git_
 
 **[Alice](https://github.com/clovisphere/alice)**: A Go service connecting KRA and M-Pesa to facilitate tax payments and record keeping.  
 _Technology: Go_
@@ -88,7 +88,7 @@ k6, Locust, Playwright, Selenium, JMeter, Spock
 GitHub Actions, GitLab CI/CD, Jenkins
 
 **Databases**  
-PostgreSQL, MySQL, SQLite
+SQL, PostgreSQL, MySQL, SQLite
 
 **Infrastructure & Tools**  
 Linux, Docker, Kubernetes, Git, Jira
