@@ -16,7 +16,7 @@ from my_cv.schema import CV, CVError, load
 ACCENT = "#0A7D4F"
 
 # Theme name to template; the first is the default.
-THEMES = {"base": "themes/base.html.j2", "terminal": "themes/terminal.html.j2"}
+THEMES = {"base": "themes/base.html.j2", "terminal": "themes/terminal.html.j2", "poster": "themes/poster.html.j2"}
 
 FONTS = Path(__file__).parent / "fonts"
 # The characters each bundled subset covers, as Google Fonts splits them. Anything else uses a system font.
