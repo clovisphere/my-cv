@@ -142,10 +142,10 @@ In the tables below, `?` marks an optional key. A section you leave out leaves n
 | `summary?` | text | Under the headline |
 | `contact` | `email`, `website?`, `github?` | Sidebar: Contact |
 | `experience?` | list: `title`, `company?`, `start`, `end`, `highlights?` (list) | Main column: Experience |
-| `projects?` | list: `name`, `url?`, `description`, `stack?` (list) | Main column: Selected projects, undated; `stack` is a grey "Technology" line |
+| `projects?` | list: `name`, `url?`, `description`, `stack?` (list) | Main column: Selected projects, undated; `stack` is a grey technology line |
 | `strengths?` | list of text | Sidebar: Strengths |
 | `skills?` | each label with a list of text | Sidebar: Skills |
-| `side_projects?` | list: `name`, `url?`, `description` | Sidebar: Side projects |
+| `side_projects?` | list: `name`, `url?`, `description`, `stack?` (list) | Sidebar: Side projects |
 | `talks?` | list: `name`, `description?` | Sidebar: Talks |
 | `education?` | list: `qualification`, `school`, `start?`, `end?` | Sidebar: Education |
 | `headings?` | replacement heading text, see below | Any section heading |

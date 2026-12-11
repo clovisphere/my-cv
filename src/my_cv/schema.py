@@ -125,6 +125,7 @@ class SideProject(_Model):
     name: Text
     url: Url | None = None
     description: Text
+    stack: list[Text] = []
 
 
 class Talk(_Model):

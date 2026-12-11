@@ -70,7 +70,7 @@
 
   <h2>{{ cv.headings.projects }}</h2>
 {% for project in cv.projects %}
-  <p><b>{{ linked(project) }}</b>: {{ project.description }}{% if project.stack %} <span class="stack">Technology: {{ project.stack | join(", ") }}</span>{% endif %}</p>
+  <p><b>{{ linked(project) }}</b>: {{ project.description }}{% if project.stack %} <span class="stack">{{ project.stack | join(" · ") }}</span>{% endif %}</p>
 {% endfor %}
 {% endif %}
 {% if cv.strengths %}
@@ -86,7 +86,7 @@
 
   <h2>{{ cv.headings.side_projects }}</h2>
 {% for project in cv.side_projects %}
-  <p><b>{{ linked(project) }}</b>: {{ project.description }}</p>
+  <p><b>{{ linked(project) }}</b>: {{ project.description }}{% if project.stack %} <span class="stack">{{ project.stack | join(" · ") }}</span>{% endif %}</p>
 {% endfor %}
 {% endif %}
 {% if cv.talks %}
