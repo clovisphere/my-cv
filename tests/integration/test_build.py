@@ -443,6 +443,14 @@ def test_ats_section_headings_have_their_line_to_themselves(base_ats):
     assert squash(load(BASE).contact.email) in "".join(rows[:5])
 
 
+def test_ats_project_technology_starts_its_own_line(base_ats):
+    rows = [row.casefold() for row in lines_of(base_ats)]
+    for project in load(BASE).projects:
+        if project.stack:
+            start = squash(f"Technology: {project.stack[0]}")
+            assert any(row.startswith(start) for row in rows), project.name
+
+
 def test_ats_copy_drops_no_text(tmp_path):
     source = write(tmp_path / "cv.yaml", EVERY_FIELD)
     built = ats_of(build(source, ats=True))
