@@ -4,32 +4,34 @@
 <meta charset="utf-8">
 <title>{{ cv.name }} · CV</title>
 <style>
+{{ font_css("Inter", "Space Grotesk") | safe }}
   @page { size: A4; margin: 0; }
-  :root { --accent: #0f766e; --ink: #1f2937; --strong: #111827; }
+  :root { --accent: #0A7D4F; --ink: #14171C; --strong: #0E1116; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 210mm; height: 297mm; }
   body {
     overflow: hidden; color: var(--ink);
-    font: 9.2pt/1.28 "Helvetica Neue", Arial, sans-serif;
+    font: 8.8pt/1.28 Inter, Arial, sans-serif;
     font-variant-ligatures: none;
   }
   a { color: inherit; text-decoration: none; }
   main { height: 297mm; overflow: hidden; padding: 9mm 12mm 7mm; }
+  h1, h2, .headline { font-family: "Space Grotesk", Arial, sans-serif; }
   h1 { font-size: 20pt; line-height: 1.15; color: var(--strong); }
   .headline { font-size: 11pt; color: var(--accent); }
   .profile { margin-top: 1.6mm; }
   h2 {
-    margin: 2.2mm 0 1.2mm; border-bottom: 0.3mm solid #99d5cd;
+    margin: 2.2mm 0 1.2mm; border-bottom: 0.3mm solid #D9DEE4;
     font-size: 10pt; text-transform: uppercase; color: var(--accent);
   }
   .role { margin-top: 1.2mm; }
   h2 + .role { margin-top: 0; }
   .title { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
-  h3 { font-size: 9.6pt; color: var(--strong); }
+  h3 { font-size: 9.2pt; color: var(--strong); }
   .dates { flex: none; white-space: nowrap; }
   ul { padding-left: 3.6mm; }
   b { color: var(--strong); }
-  .stack { display: block; color: #4b5563; }
+  .stack { display: block; color: #4A5260; }
 </style>
 </head>
 <body>

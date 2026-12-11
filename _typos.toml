@@ -2,6 +2,7 @@
 [default.extend-words]
 jumo = "jumo"
 
-# A deliberately misspelled YAML key in the schema tests. Only the quoted forms are ignored.
+# A deliberately misspelled YAML key in the schema tests (only the quoted forms are ignored), the Unicode ranges
+# of the bundled fonts, and the fonts themselves where they sit inside a built page.
 [default]
-extend-ignore-re = ['["`^]experiance\b']
+extend-ignore-re = ['["`^]experiance\b', 'U\+[0-9A-F]{4}(-[0-9A-F]{4})?', 'base64,[A-Za-z0-9+/=]+']

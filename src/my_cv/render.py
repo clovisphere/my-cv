@@ -1,5 +1,6 @@
 """Turn a CV into HTML, and a CV file into HTML, PDF and Markdown beside it."""
 
+import base64
 import shutil
 import tempfile
 import unicodedata
@@ -9,10 +10,23 @@ from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from my_cv.pdf import print_page
+from my_cv.pdf import print_page, write_markdown
 from my_cv.schema import CV, CVError, load
 
-ACCENT = "#0f766e"
+ACCENT = "#0A7D4F"
+
+# Theme name to template; the first is the default.
+THEMES = {"base": "themes/base.html.j2"}
+
+FONTS = Path(__file__).parent / "fonts"
+# The characters each bundled subset covers, as Google Fonts splits them. Anything else uses a system font.
+_SUBSETS = {
+    "latin": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, "
+    "U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "latin-ext": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, "
+    "U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+}
+_WEIGHTS = {"Inter": "400 700", "Space Grotesk": "500 700"}
 
 _environment = Environment(
     loader=FileSystemLoader(Path(__file__).parent),
@@ -34,7 +48,7 @@ def initials(name: str) -> str:
 
 
 def favicon(name: str) -> str:
-    """A data URL for a teal rounded square with the name's initials in white."""
+    """A data URL for a green rounded square with the name's initials in white."""
     letters = initials(name)
     label = (
         '<text x="32" y="42" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" '
@@ -49,9 +63,23 @@ def favicon(name: str) -> str:
     return "data:image/svg+xml," + quote(svg, safe="")
 
 
-def render(cv: CV, template: str = "template.html.j2") -> str:
+def font_css(*families: str) -> str:
+    """`@font-face` rules carrying the bundled fonts inside the page, so it needs no network."""
+    rules = []
+    for family in families:
+        for subset, characters in _SUBSETS.items():
+            data = base64.b64encode((FONTS / f"{family.replace(' ', '')}-{subset}.woff2").read_bytes()).decode()
+            rules.append(
+                f"@font-face {{ font-family: '{family}'; font-weight: {_WEIGHTS[family]}; "
+                f"src: url(data:font/woff2;base64,{data}) format('woff2'); unicode-range: {characters}; }}"
+            )
+    return "\n".join(rules)
+
+
+def render(cv: CV, template: str = THEMES["base"]) -> str:
     """The CV as a complete HTML page."""
-    return _environment.get_template(template).render(cv=cv, favicon=favicon(cv.name))
+    # `font_css` is called by each template, for the families it uses.
+    return _environment.get_template(template).render(cv=cv, favicon=favicon(cv.name), font_css=font_css)
 
 
 def _swap_in(moves: list[tuple[Path, Path]], backup: Path) -> None:
@@ -130,12 +158,15 @@ def build(source: Path, preview: Path | None = None, ats: bool = False) -> Path:
             pdf = page.with_suffix(".pdf")
             image = work / "preview.png" if preview else None
             print_page(page, pdf, image)
+            text = work / "markdown.html"
+            text.write_text(render(cv, "markdown.html.j2"), encoding="utf-8")
+            write_markdown(text, pdf.with_suffix(".md"))
             made = [page, pdf, pdf.with_suffix(".md")]
             if ats:
                 column = work / "one-column.html"
                 column.write_text(render(cv, "ats.html.j2"), encoding="utf-8")
                 made.append(column.with_suffix(".pdf"))
-                print_page(column, made[-1], markdown=False)
+                print_page(column, made[-1])
             if image:
                 made.append(image)
             backup = work / "earlier"
