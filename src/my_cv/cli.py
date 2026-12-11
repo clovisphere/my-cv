@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from my_cv.render import build, output_paths, same_file_key
+from my_cv.render import THEMES, build, output_paths, same_file_key
 from my_cv.schema import CVError, load
 
 # The base CV: what `build` builds by default, and where `init` puts a new file unless told otherwise.
@@ -58,9 +58,9 @@ def _is_base(source: Path) -> bool:
     return source.exists() and EXAMPLE.exists() and source.samefile(EXAMPLE)
 
 
-def _check_spares_base_outputs(source: Path, ats: bool) -> None:
-    base_outputs = {same_file_key(path) for path in output_paths(EXAMPLE, ats=True)}
-    if any(same_file_key(path) in base_outputs for path in output_paths(source, ats)):
+def _check_spares_base_outputs(source: Path, ats: bool, themes: tuple[str, ...]) -> None:
+    base_outputs = {same_file_key(path) for path in output_paths(EXAMPLE, True, tuple(THEMES))}
+    if any(same_file_key(path) in base_outputs for path in output_paths(source, ats, themes)):
         raise CVError(f"Building {source} would write over the base CV's HTML, PDF or Markdown. Rename the file.")
 
 
@@ -72,16 +72,19 @@ def _check_not_example_details(source: Path) -> None:
         raise CVError(f"contact.email in {source} is still the example's. Replace the example details with your own.")
 
 
-def _build(source: Path, preview: Path | None, ats: bool) -> None:
+def _build(source: Path, preview: Path | None, ats: bool, theme: str) -> None:
+    themes = tuple(THEMES) if theme == "all" else (theme,)
+    if preview and len(themes) > 1:
+        raise CVError("--preview saves one picture, so choose one theme with --theme")
     if source.suffix.lower() not in (".yaml", ".yml"):
         raise CVError(f"{source} must end in .yaml or .yml, so that building never overwrites it")
     if _is_base(source):
         # Built by its own path, so the outputs keep their names however it was typed.
         source = EXAMPLE
     else:
-        _check_spares_base_outputs(source, ats)
+        _check_spares_base_outputs(source, ats, themes)
         _check_not_example_details(source)
-    print(f"Built {build(source, preview, ats)}")
+    print(f"Built {build(source, preview, ats, themes)}")
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -96,6 +99,7 @@ def _parser() -> argparse.ArgumentParser:
     builder.add_argument("path", metavar="PATH", type=Path, nargs="?", help="the CV file (default: the base CV)")
     builder.add_argument("--preview", metavar="PNG", type=Path, help="also save a picture of the page here")
     builder.add_argument("--ats", action="store_true", help="also make a one-column PDF for job portals")
+    builder.add_argument("--theme", choices=[*THEMES, "all"], default="base", help="the design (default: base)")
     return parser
 
 
@@ -106,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "init":
             _init(args.name, args.dir)
         else:
-            _build(args.path or EXAMPLE, args.preview, args.ats)
+            _build(args.path or EXAMPLE, args.preview, args.ats, args.theme)
     except (CVError, OSError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1

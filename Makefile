@@ -8,6 +8,8 @@ CV      ?= docs/cv.yaml
 PREVIEW := docs/cv.png
 # The base CV also gets the one-column PDF; ATS=--ats asks for it with any other.
 ATS     ?= $(if $(filter docs/cv.yaml,$(CV)),--ats)
+# The base CV is built in every design, any other in the default one; THEMES="base terminal" chooses.
+THEMES  ?= $(if $(filter docs/cv.yaml,$(CV)),base terminal poster bento neo-brutalist,base)
 # Recipes read CV from the shell, in quotes, so a path with spaces stays one argument.
 export CV
 
@@ -45,10 +47,15 @@ install:
 # --------------------------
 
 .PHONY: build
-## build: 🏗️  Build docs/cv.yaml (or CV=path) and docs/cv.png (or PREVIEW=path).
+## build: 🏗️  Build docs/cv.yaml in every design, with previews (or CV=path, THEMES=names, PREVIEW=path).
 build:
 	@echo "🏗️  Building the CV..."
-	@uv run --locked cv build "$$CV" --preview "$(PREVIEW)" $(ATS)
+	@# The base preview is PREVIEW; each other design adds its name, as in cv.terminal.png.
+	@for theme in $(THEMES); do \
+		preview="$(PREVIEW)"; ats="$(ATS)"; \
+		if [ "$$theme" != base ]; then preview="$${preview%.png}.$$theme.png"; ats=; fi; \
+		uv run --locked cv build "$$CV" --theme "$$theme" --preview "$$preview" $$ats || exit 1; \
+	done
 	@echo "✅ Done"
 
 # One recipe, not prerequisites, so the build always finishes first (even with make -j).

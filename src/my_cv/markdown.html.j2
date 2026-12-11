@@ -1,0 +1,91 @@
+{# The page the Markdown is written from, so it reads the same whatever the theme. Never printed. #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ cv.name }} · CV</title>
+</head>
+<body>
+
+<main>
+  <h1>{{ cv.name }}</h1>
+  <p class="headline">{{ cv.headline }}</p>
+{% if cv.summary %}
+  <p class="profile">{{ cv.summary }}</p>
+{% endif %}
+{% if cv.experience %}
+
+  <h2>{{ cv.headings.experience }}</h2>
+{% for role in cv.experience %}
+
+  <section class="role">
+    <div class="title"><h3>{{ role.title }}{% if role.company %} <span class="org">· {{ role.company }}</span>{% endif %}</h3><span class="dates"><span>{{ role.start }}</span> <span>–</span> <span>{{ role.end }}</span></span></div>
+{% if role.highlights %}
+    <ul>
+{% for highlight in role.highlights %}
+      <li>{{ highlight }}</li>
+{% endfor %}
+    </ul>
+{% endif %}
+  </section>
+{% endfor %}
+{% endif %}
+{% if cv.projects %}
+
+  <h2>{{ cv.headings.projects }}</h2>
+{% for project in cv.projects %}
+  <p class="client"><b>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</b>: {{ project.description }}{% if project.stack %}<span class="stack">{{ project.stack | join(" · ") }}</span>{% endif %}</p>
+{% endfor %}
+{% endif %}
+</main>
+
+<aside>
+  <h2>{{ cv.headings.contact }}</h2>
+  <p class="contact"><a href="mailto:{{ cv.contact.email }}">{{ cv.contact.email }}</a></p>
+{% if cv.contact.website %}
+  <p class="contact"><a href="https://{{ cv.contact.website }}">{{ cv.contact.website }}</a></p>
+{% endif %}
+{% if cv.contact.github %}
+  <p class="contact"><a href="https://{{ cv.contact.github }}">{{ cv.contact.github }}</a></p>
+{% endif %}
+{% if cv.strengths %}
+
+  <h2>{{ cv.headings.strengths }}</h2>
+  <ul class="plain">
+{% for strength in cv.strengths %}
+    <li>{{ strength }}</li>
+{% endfor %}
+  </ul>
+{% endif %}
+{% if cv.skills %}
+
+  <h2>{{ cv.headings.skills }}</h2>
+{% for label, items in cv.skills.items() %}
+  <p class="group"><b>{{ label }}</b>{{ items | join(", ") }}</p>
+{% endfor %}
+{% endif %}
+{% if cv.side_projects %}
+
+  <h2>{{ cv.headings.side_projects }}</h2>
+{% for project in cv.side_projects %}
+  <p class="group"><b>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</b>{{ project.description }}{% if project.stack %}<span class="stack side">{{ project.stack | join(" · ") }}</span>{% endif %}</p>
+{% endfor %}
+{% endif %}
+{% if cv.talks %}
+
+  <h2>{{ cv.headings.talks }}</h2>
+{% for talk in cv.talks %}
+  <p class="group"><b>{{ talk.name }}</b>{{ talk.description or "" }}</p>
+{% endfor %}
+{% endif %}
+{% if cv.education %}
+
+  <h2>{{ cv.headings.education }}</h2>
+{% for school in cv.education %}
+  <p class="group"><b>{{ school.qualification }}</b>{{ school.school }}{% if school.start or school.end %}<br>{{ [school.start, school.end] | select | join(" – ") }}{% endif %}</p>
+{% endfor %}
+{% endif %}
+</aside>
+
+</body>
+</html>

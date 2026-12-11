@@ -5,7 +5,9 @@ A command-line tool, `cv`, that turns a YAML file into a one-page CV (HTML, PDF 
 | Where | What |
 |---|---|
 | `src/my_cv/schema.py` | What a CV file may contain, and how it's loaded |
-| `src/my_cv/template.html.j2` | The page's HTML and CSS |
+| `src/my_cv/themes/` | One HTML and CSS template per design |
+| `src/my_cv/markdown.html.j2` | The unstyled page the Markdown is written from |
+| `src/my_cv/fonts/` | Bundled fonts and their licenses |
 | `src/my_cv/ats.html.j2` | The one-column page that `cv build --ats` prints |
 | `src/my_cv/render.py` | Rendering, and writing the output files |
 | `src/my_cv/pdf.py` | Printing, Markdown, preview and the overflow check |
@@ -17,16 +19,17 @@ Run `make` to list the commands; `make all` builds the base CV and runs the test
 Follow `STYLES.md` for code and writing style. `README.md` describes the commands and every YAML key; keep it in step with the code.
 
 ## Tool rules
-- Never delete, replace or rename `docs/cv.yaml` or its outputs, `docs/cv.html`, `docs/cv.pdf`, `docs/cv.ats.pdf`, `docs/cv.md` and `docs/cv.png` (the preview, written by `make build`); a build updates the outputs. Another person's CV is added beside them under its own name (`cv init`).
-- `docs/cv.yaml` is the source. Never edit `cv.html`, `cv.pdf`, `cv.ats.pdf`, `cv.md` or `cv.png` by hand: they're generated.
+- Never delete, replace or rename `docs/cv.yaml` or its outputs: `docs/cv.md`, `docs/cv.ats.pdf`, and for each design `docs/cv.html`, `cv.pdf` and `cv.png` (the others add their name, as in `cv.terminal.pdf`). `make build` writes them all. Another person's CV is added beside them under its own name (`cv init`).
+- `docs/cv.yaml` is the source. Never edit its outputs by hand: they're generated.
 - `cv init` writes a blank starter (`src/my_cv/starter.yaml`), never a copy of the base CV, and never overwrites a file; a failed build leaves earlier outputs as they were.
 - A build of any other CV fails while its `contact.email` is still the base CV's or the starter's placeholder.
 - Content lives in YAML and the design in the template. Only `name`, `headline` and `contact.email` are required, and an absent section leaves no heading.
 - The tool never sorts lists, and never shrinks, clips or drops content to make it fit.
 
 ## Layout rules
-- One A4 page, two columns, teal accent, no photo. The `--ats` copy is the exception: one A4 page, one column, same content.
+- One A4 page, no photo. The `base` design has two columns and a green accent. The `--ats` copy is the exception: one A4 page, one column, same content.
 - Keep text at 8.5pt or larger. If content overflows, tighten spacing or cut content.
+- Keep text extractable in reading order: no wide letter-spacing, and no positioned elements around text.
 - `<main>` comes before `<aside>` in the template so it is read first.
 - Work history dates use three aligned columns: start, dash, end.
 - Keep the `data-fit` attributes in the template (both columns, the contact lines, the dates and the project stacks); the build uses them to catch overflow.
@@ -41,7 +44,7 @@ These content rules apply to `docs/cv.yaml`, not to other people's CVs.
 - The freelance role names no programming languages.
 - No Strengths section: Clovis's CV leaves `strengths` out (the tool still supports it for other CVs).
 - Skill lists and project stacks are Clovis's choices. Don't extend them from websites, repositories or anywhere else unless he asks you to.
-- Client work is undated, in this order: OneLynk, ChezaCash, Alice. Each has a teal "Technology" line. Alice is client work and also open source.
+- Client work is undated, in this order: ChezaCash, Alice, OneLynk. Each has a grey technology line. Alice is client work and also open source.
 - Leave out attendee counts, the Craft Silicon internship, jokes and emojis. (Emojis are welcome in the README, not in the CV.)
 
 ## Branches and releases
@@ -53,8 +56,8 @@ These content rules apply to `docs/cv.yaml`, not to other people's CVs.
 ## Workflow
 1. For a change to the tool, the layout or a content rule, change the tests first and watch them fail (content rules are in `tests/integration/test_clovis.py`). A wording edit needs no new test: don't add tests that repeat `docs/cv.yaml` back.
 2. Make the change: content in `docs/cv.yaml`, design in the template.
-3. Run `make all`. Tests alone don't update `docs/cv.html`, `docs/cv.pdf`, `docs/cv.md` or `docs/cv.png`.
-4. Look at `docs/cv.png` before reporting that the work is done.
+3. Run `make all`. Tests alone don't update the outputs in `docs/`.
+4. Look at the previews, `docs/cv*.png`, before reporting that the work is done.
 
 ## Testing
 

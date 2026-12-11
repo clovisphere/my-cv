@@ -125,6 +125,7 @@ class SideProject(_Model):
     name: Text
     url: Url | None = None
     description: Text
+    stack: list[Text] = []
 
 
 class Talk(_Model):
@@ -162,6 +163,7 @@ class CV(_Model):
     name: Text
     headline: Text
     summary: Text | None = None
+    tagline: Text | None = None
     contact: Contact
     experience: list[Role] = []
     projects: list[Project] = []

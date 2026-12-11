@@ -9,7 +9,8 @@ import yaml
 from pydantic import BaseModel
 from pypdf import PdfReader
 
-from my_cv.render import build
+from my_cv import render as render_module
+from my_cv.render import build, render
 from my_cv.schema import CV, CVError, load
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -57,6 +58,7 @@ EVERY_FIELD = {
     "name": "Quinn Fieldwright",
     "headline": "Headline harrier",
     "summary": "Summary sparrow.",
+    "tagline": "Tagline toucan.",
     "contact": {"email": "quinn@example.test", "website": "quinn.example", "github": "github.example/quinn"},
     "experience": [
         {
@@ -91,8 +93,18 @@ EVERY_FIELD = {
     "strengths": ["Strength swift", "Strength swallow"],
     "skills": {"Label lark": ["Skill skua", "Skill smew"], "Label linnet": ["Skill siskin", "Skill serin"]},
     "side_projects": [
-        {"name": "Side snipe", "url": "https://snipe.example", "description": "Note shrike."},
-        {"name": "Side scaup", "url": "https://scaup.example", "description": "Note nuthatch."},
+        {
+            "name": "Side snipe",
+            "url": "https://snipe.example",
+            "description": "Note shrike.",
+            "stack": ["Swan goose", "Smew duck"],
+        },
+        {
+            "name": "Side scaup",
+            "url": "https://scaup.example",
+            "description": "Note nuthatch.",
+            "stack": ["Sora", "Sanderling"],
+        },
     ],
     "talks": [
         {"name": "Talk tit", "description": "Workshop wren."},
@@ -165,8 +177,10 @@ def test_no_text_is_dropped(request, source):
         for output in shown:
             if path[-1] == "url":
                 found = value.rstrip("/") in links[output]
-            elif path == ("headings", "contact") and output == "Markdown":
-                continue  # contacts sit under the name in Markdown, with no heading
+            elif path == ("headings", "contact"):
+                continue  # contacts sit in the page header and under the name in Markdown, with no heading
+            elif path == ("tagline",):
+                continue  # only the bento design shows it
             else:
                 found = shown[output].count(squash(value)) >= times[squash(value)]
             if not found:
@@ -215,16 +229,14 @@ def test_minimum_font_size(pdf):
 def test_markdown_matches_pdf(base):
     markdown = base.with_suffix(".md").read_text(encoding="utf-8")
     text = pdf_text(base)
-    heading = load(base.with_suffix(".yaml")).headings.contact
     visible = re.sub(r"\]\([^)]*\)", "]", markdown)  # drop link targets, keep link text
-    assert words(text) - words(visible) == words(heading)  # contacts sit under the name, with no heading
-    assert not words(visible) - words(text)
+    assert words(text) == words(visible)
     assert markdown_links(markdown) == pdf_links(base)
 
 
 def test_minimal_cv(tmp_path):
     built = build(write(tmp_path / "cv.yaml", MINIMAL))
-    assert pdf_text(built).lower() == "jane doe tester contact jane@example.test"
+    assert pdf_text(built).lower() == "jane doe tester jane@example.test"
     markdown = built.with_suffix(".md").read_text(encoding="utf-8")
     assert "jane@example.test" in markdown
     assert "## Experience" not in markdown
@@ -242,7 +254,7 @@ def test_optional_parts_render(tmp_path):
     built = build(write(tmp_path / "cv.yaml", data))
     text = pdf_text(built)
     assert "Tester Jan 2020 – Present" in text
-    assert "Plain: No link." in text
+    assert "Plain · No link." in text
     assert "Technology:" not in text
     assert "BSc Uni 2011" in text
     assert pdf_links(built) == {"mailto:jane@example.test", "https://jane.example"}
@@ -315,7 +327,7 @@ def test_markdown_structure(every_field):
 def test_lists_and_years_are_joined(every_field):
     text = pdf_text(every_field)
     markdown = every_field.with_suffix(".md").read_text(encoding="utf-8")
-    for shown in ["Technology: Stork, Stilt", "Skill skua, Skill smew", "2001 – 2004"]:
+    for shown in ["Stork · Stilt", "Swan goose · Smew duck", "Skill skua, Skill smew", "2001 – 2004"]:
         assert shown in text, shown
         assert shown in markdown, shown
 
@@ -443,6 +455,14 @@ def test_ats_section_headings_have_their_line_to_themselves(base_ats):
     assert squash(load(BASE).contact.email) in "".join(rows[:5])
 
 
+def test_ats_project_technology_starts_its_own_line(base_ats):
+    rows = [row.casefold() for row in lines_of(base_ats)]
+    for project in load(BASE).projects:
+        if project.stack:
+            start = squash(project.stack[0])
+            assert any(row.startswith(start) for row in rows), project.name
+
+
 def test_ats_copy_drops_no_text(tmp_path):
     source = write(tmp_path / "cv.yaml", EVERY_FIELD)
     built = ats_of(build(source, ats=True))
@@ -451,8 +471,8 @@ def test_ats_copy_drops_no_text(tmp_path):
     for path, value in text_values(EVERY_FIELD):
         if path[-1] == "url":
             found = value.rstrip("/") in pdf_links(built)
-        elif path == ("headings", "contact"):
-            continue  # contacts sit under the name, with no heading
+        elif path in [("headings", "contact"), ("tagline",)]:
+            continue  # contacts sit under the name, with no heading; only the bento design shows the tagline
         else:
             found = squash(value) in shown
         if not found:
@@ -465,9 +485,66 @@ def test_ats_overflow_keeps_every_earlier_output(tmp_path):
     build(source, ats=True)
     before = {p: p.read_bytes() for p in tmp_path.iterdir() if p != source}
     # Fits side by side, but not stacked in one column.
-    tall = {**role(1), "highlights": [f"Did thing {i}." for i in range(30)]}
-    write(source, {**MINIMAL, "experience": [tall], "strengths": [f"Strength {i}" for i in range(30)]})
+    tall = {**role(1), "highlights": [f"Did thing {i}." for i in range(40)]}
+    write(source, {**MINIMAL, "experience": [tall], "strengths": [f"Strength {i}" for i in range(40)]})
     build(write(tmp_path / "two-columns.yaml", yaml.safe_load(source.read_text())))
     with pytest.raises(CVError, match="Cut or shorten content in: one-column page"):
         build(source, ats=True)
     assert {p: p.read_bytes() for p in before} == before
+
+
+def test_page_needs_no_network():
+    html = render(load(BASE))
+    assert "fonts.googleapis" not in html
+    assert "data:font/woff2;base64," in html
+
+
+def test_pdf_uses_the_bundled_fonts(base):
+    # By glyphs, not by file: Chromium may embed a web font without naming it.
+    page = PdfReader(base).pages[0]
+    names = " ".join(str(f.get_object().get("/BaseFont", "")) for f in page["/Resources"]["/Font"].values())
+    assert "Helvetica" not in names and "Arial" not in names, names
+
+
+def test_name_outside_the_bundled_subsets_is_still_text(tmp_path):
+    built = build(write(tmp_path / "cv.yaml", {**MINIMAL, "name": "Жанна Дой"}))
+    assert squash("Жанна Дой") in squash(pdf_text(built))
+
+
+def test_role_without_company_leaves_no_separator(tmp_path):
+    solo = {"title": "Solo", "start": "Jan 2020", "end": "Present"}
+    built = build(write(tmp_path / "cv.yaml", {**MINIMAL, "experience": [solo]}))
+    assert "Solo·" not in squash(pdf_text(built))
+
+
+def test_a_name_too_long_for_the_header_is_not_clipped(tmp_path):
+    with pytest.raises(CVError, match="header"):
+        build(write(tmp_path / "cv.yaml", {**MINIMAL, "name": "Wolfeschlegelsteinhausen" * 3}))
+
+
+def test_theme_writes_beside_base_without_touching_it(tmp_path):
+    source = write(tmp_path / "jane.yaml", MINIMAL)
+    build(source)
+    before = (tmp_path / "jane.pdf").read_bytes()
+    assert build(source, themes=("terminal",)) == tmp_path / "jane.terminal.pdf"
+    assert (tmp_path / "jane.pdf").read_bytes() == before
+    assert (tmp_path / "jane.terminal.html").is_file()
+
+
+def test_one_failing_theme_writes_nothing(tmp_path, monkeypatch):
+    source = write(tmp_path / "jane.yaml", MINIMAL)
+    build(source, themes=("base", "terminal"))
+    before = {p: p.read_bytes() for p in tmp_path.iterdir()}
+    write(source, {**MINIMAL, "headline": "Changed"})
+    before[source] = source.read_bytes()
+    real = render_module.print_page
+
+    def fail_on_terminal(html, *args):
+        if "terminal" in html.name:
+            raise CVError("terminal does not fit")
+        real(html, *args)
+
+    monkeypatch.setattr(render_module, "print_page", fail_on_terminal)
+    with pytest.raises(CVError, match="terminal does not fit"):
+        build(source, themes=("base", "terminal"))
+    assert {p: p.read_bytes() for p in tmp_path.iterdir()} == before

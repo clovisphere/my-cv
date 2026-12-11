@@ -7,6 +7,7 @@ name: NAME
 headline: Your headline, such as Software Engineer
 
 # summary: Two or three sentences about you.
+# tagline: Three words. About you.    # shown by the bento theme only
 
 contact:
   email: you@example.com
@@ -40,6 +41,8 @@ contact:
 #   - name: Side project name
 #     url: https://example.com/side-project
 #     description: A line about it.
+#     stack:
+#       - Tool one
 
 # talks:
 #   - name: Event name

@@ -1,7 +1,7 @@
 # Lints and tests every push to main or development, and every pull request, with the same commands as locally.
-# Runs on macOS because the CV is set in Helvetica Neue, which Linux runners don't have: a different font could
-# change the layout and fail the one-page check. On main, once everything passes, it publishes a release if the
-# commits call for one (see .github/scripts/release).
+# Runs on macOS, the only system the CV has been built and checked on: other text rendering could change the layout
+# and fail the one-page check. On main, once everything passes, it publishes a release if the commits call for one
+# (see .github/scripts/release).
 name: CI
 
 on:
@@ -46,7 +46,7 @@ jobs:
       - name: Check the base CV is up to date
         run: |
           make build
-          git diff --exit-code -- docs/cv.html docs/cv.md
+          git diff --exit-code -- 'docs/cv*.html' docs/cv.md
 
   release:
     name: Release

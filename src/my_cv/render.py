@@ -1,5 +1,6 @@
 """Turn a CV into HTML, and a CV file into HTML, PDF and Markdown beside it."""
 
+import base64
 import shutil
 import tempfile
 import unicodedata
@@ -9,10 +10,29 @@ from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from my_cv.pdf import print_page
+from my_cv.pdf import print_page, write_markdown
 from my_cv.schema import CV, CVError, load
 
-ACCENT = "#0f766e"
+ACCENT = "#0A7D4F"
+
+# Theme name to template; the first is the default.
+THEMES = {
+    "base": "themes/base.html.j2",
+    "terminal": "themes/terminal.html.j2",
+    "poster": "themes/poster.html.j2",
+    "bento": "themes/bento.html.j2",
+    "neo-brutalist": "themes/neo-brutalist.html.j2",
+}
+
+FONTS = Path(__file__).parent / "fonts"
+# The characters each bundled subset covers, as Google Fonts splits them. Anything else uses a system font.
+_SUBSETS = {
+    "latin": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, "
+    "U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "latin-ext": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, "
+    "U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+}
+_WEIGHTS = {"Inter": "400 700", "Space Grotesk": "500 700", "JetBrains Mono": "400 700"}
 
 _environment = Environment(
     loader=FileSystemLoader(Path(__file__).parent),
@@ -34,7 +54,7 @@ def initials(name: str) -> str:
 
 
 def favicon(name: str) -> str:
-    """A data URL for a teal rounded square with the name's initials in white."""
+    """A data URL for a green rounded square with the name's initials in white."""
     letters = initials(name)
     label = (
         '<text x="32" y="42" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" '
@@ -49,9 +69,23 @@ def favicon(name: str) -> str:
     return "data:image/svg+xml," + quote(svg, safe="")
 
 
-def render(cv: CV, template: str = "template.html.j2") -> str:
+def font_css(*families: str) -> str:
+    """`@font-face` rules carrying the bundled fonts inside the page, so it needs no network."""
+    rules = []
+    for family in families:
+        for subset, characters in _SUBSETS.items():
+            data = base64.b64encode((FONTS / f"{family.replace(' ', '')}-{subset}.woff2").read_bytes()).decode()
+            rules.append(
+                f"@font-face {{ font-family: '{family}'; font-weight: {_WEIGHTS[family]}; "
+                f"src: url(data:font/woff2;base64,{data}) format('woff2'); unicode-range: {characters}; }}"
+            )
+    return "\n".join(rules)
+
+
+def render(cv: CV, template: str = THEMES["base"]) -> str:
     """The CV as a complete HTML page."""
-    return _environment.get_template(template).render(cv=cv, favicon=favicon(cv.name))
+    # `font_css` is called by each template, for the families it uses.
+    return _environment.get_template(template).render(cv=cv, favicon=favicon(cv.name), font_css=font_css)
 
 
 def _swap_in(moves: list[tuple[Path, Path]], backup: Path) -> None:
@@ -74,9 +108,15 @@ def _swap_in(moves: list[tuple[Path, Path]], backup: Path) -> None:
         raise
 
 
-def output_paths(source: Path, ats: bool = False) -> list[Path]:
-    """The HTML, PDF and Markdown files that building `source` writes, and the one-column PDF if asked."""
-    suffixes = [".html", ".pdf", ".md"] + ([".ats.pdf"] if ats else [])
+def _tag(theme: str) -> str:
+    """What a theme adds to a file name: nothing for the default, else `.<theme>`."""
+    return "" if theme == "base" else f".{theme}"
+
+
+def output_paths(source: Path, ats: bool = False, themes: tuple[str, ...] = ("base",)) -> list[Path]:
+    """The files that building `source` writes: each theme's HTML and PDF, one Markdown file, and the ATS copy."""
+    suffixes = [f"{_tag(theme)}{kind}" for theme in themes for kind in (".html", ".pdf")]
+    suffixes += [".md"] + ([".ats.pdf"] if ats else [])
     return [source.with_suffix(suffix) for suffix in suffixes]
 
 
@@ -99,15 +139,15 @@ def _check_preview(preview: Path, source: Path, outputs: list[Path]) -> None:
             raise CVError(f"{refused}: this build writes {output.name} there. Choose another path.")
 
 
-def build(source: Path, preview: Path | None = None, ats: bool = False) -> Path:
-    """Write HTML, PDF and Markdown beside `source`; return the PDF path.
+def build(source: Path, preview: Path | None = None, ats: bool = False, themes: tuple[str, ...] = ("base",)) -> Path:
+    """Write HTML, PDF and Markdown beside `source`; return the first theme's PDF path.
 
-    `preview` also saves a picture of the page, and `ats` a one-column PDF for applicant tracking systems.
+    `preview` also saves a picture of the first theme's page, and `ats` a one-column PDF for applicant tracking systems.
 
     Earlier outputs stay as they were unless every file is made.
     """
     cv = load(source)
-    targets = output_paths(source, ats)
+    targets = output_paths(source, ats, themes)
     for target in targets:
         # A source that is a link, say j.yaml to j.md, can be one of its own outputs.
         if same_file_key(target) == same_file_key(source):
@@ -121,21 +161,26 @@ def build(source: Path, preview: Path | None = None, ats: bool = False) -> Path:
     for target in targets:
         if target.is_dir():
             raise CVError(f"{target} is a folder, but the CV needs that path for a file. Move it or choose another.")
-    html = render(cv)
     try:
         with tempfile.TemporaryDirectory(dir=source.parent, prefix=f".{source.stem}-build-") as folder:
             work = Path(folder)
-            page = work / f"{source.stem}.html"
-            page.write_text(html, encoding="utf-8")
-            pdf = page.with_suffix(".pdf")
+            made = []
             image = work / "preview.png" if preview else None
-            print_page(page, pdf, image)
-            made = [page, pdf, pdf.with_suffix(".md")]
+            for theme in themes:
+                page = work / f"{source.stem}{_tag(theme)}.html"
+                page.write_text(render(cv, THEMES[theme]), encoding="utf-8")
+                pdf = work / f"{source.stem}{_tag(theme)}.pdf"
+                print_page(page, pdf, image if theme == themes[0] else None)
+                made += [page, pdf]
+            text = work / "markdown.html"
+            text.write_text(render(cv, "markdown.html.j2"), encoding="utf-8")
+            made.append(work / "text.md")
+            write_markdown(text, made[-1])
             if ats:
                 column = work / "one-column.html"
                 column.write_text(render(cv, "ats.html.j2"), encoding="utf-8")
-                made.append(column.with_suffix(".pdf"))
-                print_page(column, made[-1], markdown=False)
+                made.append(work / "one-column.pdf")
+                print_page(column, made[-1])
             if image:
                 made.append(image)
             backup = work / "earlier"
