@@ -16,7 +16,7 @@ from my_cv.schema import CV, CVError, load
 ACCENT = "#0A7D4F"
 
 # Theme name to template; the first is the default.
-THEMES = {"base": "themes/base.html.j2"}
+THEMES = {"base": "themes/base.html.j2", "terminal": "themes/terminal.html.j2"}
 
 FONTS = Path(__file__).parent / "fonts"
 # The characters each bundled subset covers, as Google Fonts splits them. Anything else uses a system font.
@@ -26,7 +26,7 @@ _SUBSETS = {
     "latin-ext": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, "
     "U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
 }
-_WEIGHTS = {"Inter": "400 700", "Space Grotesk": "500 700"}
+_WEIGHTS = {"Inter": "400 700", "Space Grotesk": "500 700", "JetBrains Mono": "400 700"}
 
 _environment = Environment(
     loader=FileSystemLoader(Path(__file__).parent),
@@ -102,9 +102,15 @@ def _swap_in(moves: list[tuple[Path, Path]], backup: Path) -> None:
         raise
 
 
-def output_paths(source: Path, ats: bool = False) -> list[Path]:
-    """The HTML, PDF and Markdown files that building `source` writes, and the one-column PDF if asked."""
-    suffixes = [".html", ".pdf", ".md"] + ([".ats.pdf"] if ats else [])
+def _tag(theme: str) -> str:
+    """What a theme adds to a file name: nothing for the default, else `.<theme>`."""
+    return "" if theme == "base" else f".{theme}"
+
+
+def output_paths(source: Path, ats: bool = False, themes: tuple[str, ...] = ("base",)) -> list[Path]:
+    """The files that building `source` writes: each theme's HTML and PDF, one Markdown file, and the ATS copy."""
+    suffixes = [f"{_tag(theme)}{kind}" for theme in themes for kind in (".html", ".pdf")]
+    suffixes += [".md"] + ([".ats.pdf"] if ats else [])
     return [source.with_suffix(suffix) for suffix in suffixes]
 
 
@@ -127,15 +133,15 @@ def _check_preview(preview: Path, source: Path, outputs: list[Path]) -> None:
             raise CVError(f"{refused}: this build writes {output.name} there. Choose another path.")
 
 
-def build(source: Path, preview: Path | None = None, ats: bool = False) -> Path:
-    """Write HTML, PDF and Markdown beside `source`; return the PDF path.
+def build(source: Path, preview: Path | None = None, ats: bool = False, themes: tuple[str, ...] = ("base",)) -> Path:
+    """Write HTML, PDF and Markdown beside `source`; return the first theme's PDF path.
 
-    `preview` also saves a picture of the page, and `ats` a one-column PDF for applicant tracking systems.
+    `preview` also saves a picture of the first theme's page, and `ats` a one-column PDF for applicant tracking systems.
 
     Earlier outputs stay as they were unless every file is made.
     """
     cv = load(source)
-    targets = output_paths(source, ats)
+    targets = output_paths(source, ats, themes)
     for target in targets:
         # A source that is a link, say j.yaml to j.md, can be one of its own outputs.
         if same_file_key(target) == same_file_key(source):
@@ -149,23 +155,25 @@ def build(source: Path, preview: Path | None = None, ats: bool = False) -> Path:
     for target in targets:
         if target.is_dir():
             raise CVError(f"{target} is a folder, but the CV needs that path for a file. Move it or choose another.")
-    html = render(cv)
     try:
         with tempfile.TemporaryDirectory(dir=source.parent, prefix=f".{source.stem}-build-") as folder:
             work = Path(folder)
-            page = work / f"{source.stem}.html"
-            page.write_text(html, encoding="utf-8")
-            pdf = page.with_suffix(".pdf")
+            made = []
             image = work / "preview.png" if preview else None
-            print_page(page, pdf, image)
+            for theme in themes:
+                page = work / f"{source.stem}{_tag(theme)}.html"
+                page.write_text(render(cv, THEMES[theme]), encoding="utf-8")
+                pdf = work / f"{source.stem}{_tag(theme)}.pdf"
+                print_page(page, pdf, image if theme == themes[0] else None)
+                made += [page, pdf]
             text = work / "markdown.html"
             text.write_text(render(cv, "markdown.html.j2"), encoding="utf-8")
-            write_markdown(text, pdf.with_suffix(".md"))
-            made = [page, pdf, pdf.with_suffix(".md")]
+            made.append(work / "text.md")
+            write_markdown(text, made[-1])
             if ats:
                 column = work / "one-column.html"
                 column.write_text(render(cv, "ats.html.j2"), encoding="utf-8")
-                made.append(column.with_suffix(".pdf"))
+                made.append(work / "one-column.pdf")
                 print_page(column, made[-1])
             if image:
                 made.append(image)

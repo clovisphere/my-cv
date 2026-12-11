@@ -80,6 +80,13 @@ def test_build_with_ats_adds_a_one_column_pdf(folder):
     assert len(PdfReader(source.with_suffix(".ats.pdf")).pages) == 1
 
 
+def test_build_with_a_theme_writes_that_design(folder):
+    source = new_cv(folder)
+    built = cv("build", str(source), "--theme", "terminal")
+    assert built.returncode == 0, built.stderr
+    assert len(PdfReader(source.with_suffix(".terminal.pdf")).pages) == 1
+
+
 def test_build_of_the_unedited_starter_fails(folder):
     created = cv("init", "Jane Doe", "--dir", str(folder))
     assert created.returncode == 0, created.stderr

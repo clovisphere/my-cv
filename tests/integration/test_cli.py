@@ -21,7 +21,7 @@ def built(monkeypatch):
     """Stand in for the real build, so a test can name the base CV without writing into docs/."""
     sources = []
 
-    def stub(source, preview=None, ats=False):
+    def stub(source, preview=None, ats=False, themes=("base",)):
         sources.append(source)
         return source.with_suffix(".pdf")
 
@@ -214,8 +214,9 @@ def test_base_cv_however_named_is_built_as_itself(tmp_path, project, built, path
         ("cv.yml", "DOCS/cv.yml"),
         ("cv.yml", "alias/cv.yml"),
         ("cv.ats.yaml", "docs/cv.ats.yaml"),
+        ("cv.terminal.yaml", "docs/cv.terminal.yaml"),
     ],
-    ids=[".yml", "other case", "folder in other case", "linked folder", "the one-column copy"],
+    ids=[".yml", "other case", "folder in other case", "linked folder", "the one-column copy", "a theme's copy"],
 )
 def test_another_cv_never_writes_the_base_outputs(tmp_path, project, capsys, filename, path):
     use_own_email(Path(shutil.copy(BASE, project.parent / filename)))
@@ -327,3 +328,16 @@ def test_png_preview_may_not_be_the_file_behind_the_source(tmp_path, capsys, pre
     before = snapshot(tmp_path)
     assert SOURCE_ITSELF in error_from(capsys, ["build", "jane.yaml", "--preview", preview])
     assert snapshot(tmp_path) == before
+
+
+def test_unknown_theme_lists_the_choices(capsys):
+    with pytest.raises(SystemExit) as stopped:
+        cli.main(["build", "--theme", "nope"])
+    assert stopped.value.code != 0
+    err = capsys.readouterr().err
+    assert "base" in err and "terminal" in err
+
+
+def test_preview_of_every_theme_is_refused(tmp_path, capsys, built):
+    assert "one theme" in error_from(capsys, ["build", "--theme", "all", "--preview", "x.png"])
+    assert built == []
