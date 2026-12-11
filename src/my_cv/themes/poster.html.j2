@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ cv.name }} · CV</title>
+<link rel="icon" type="image/svg+xml" href="{{ favicon }}">
+<style>
+{{ font_css("Inter", "Space Grotesk") | safe }}
+  @page { size: A4; margin: 0; }
+  :root { --accent: #FF3B00; --link: #C22E00; --ink: #111111; --muted: #4B4740; --faint: #6F6A61; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; overflow: hidden; }
+  body {
+    display: flex; flex-direction: column; gap: 10px; padding: 30px 44px 24px; color: var(--ink);
+    background: linear-gradient(var(--accent), var(--accent)) right top / 44px 150px no-repeat #F5F2EB;
+    font: 12px/1.38 Inter, Arial, sans-serif; font-variant-ligatures: none;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, .headline, .year { font-family: "Space Grotesk", Arial, sans-serif; }
+
+  header { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 24px; align-items: end; }
+  h1 { font-size: 70px; line-height: 1; letter-spacing: -2px; white-space: nowrap; overflow: hidden; padding-bottom: 12px; }
+  h1 span { display: block; }
+  h1 span + span { color: var(--accent); }
+  .headline { font-size: 16px; line-height: 1.2; font-weight: 700; }
+  .headline span { display: block; }
+  address { font-style: normal; margin-top: 8px; font-size: 11.5px; font-weight: 500; color: var(--link); }
+  .contact { white-space: nowrap; overflow: hidden; }
+  .profile { flex: none; border-top: 6px solid var(--ink); padding-top: 12px; font-size: 13px; line-height: 1.45; }
+  header + main, header + .bottom { border-top: 6px solid var(--ink); padding-top: 12px; }
+
+  /* Both may shrink, so whichever holds too much is the one reported. */
+  main, .bottom { flex: 0 1 auto; min-height: 0; overflow: hidden; }
+  main > * { flex: none; }
+  h2 { margin-bottom: 6px; padding-bottom: 5px; border-bottom: 3px solid var(--ink); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .entry { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 16px; margin-top: 6px; }
+  h2 + .entry { margin-top: 0; }
+  .year { font-size: 24px; line-height: 1; font-weight: 700; color: var(--accent); }
+  .quiet .year { font-size: 15px; line-height: 1.2; color: var(--faint); }
+  .title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  h3 { font-size: 14px; }
+  .org { font-weight: 400; }
+  .quiet h3 { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .dates { flex: none; white-space: nowrap; font-size: 11.5px; color: var(--muted); }
+  ul { margin-top: 2px; padding-left: 15px; }
+  li { margin-top: 1px; }
+
+  .bottom { display: grid; grid-template-columns: 1fr 2fr; grid-template-rows: minmax(0, 1fr); gap: 20px; }
+  .bottom > :only-child { grid-column: 1 / -1; }
+  .work { overflow: hidden; min-width: 0; }
+  aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-content: start; overflow: hidden; min-width: 0; }
+  .column > h2 ~ h2 { margin-top: 12px; }
+  .item { margin-top: 7px; overflow-wrap: normal; }
+  h2 + .item { margin-top: 0; }
+  .item > b { display: block; }
+  .stack { display: block; font-size: 11.4px; color: var(--link); }
+  .plain { list-style: none; padding: 0; }
+</style>
+</head>
+<body>
+{% macro linked(item) %}{% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}{% endmacro %}
+{% set words = cv.name.split() %}
+
+<header data-fit="header">
+  <h1 data-fit="header">{% if words | length > 1 %}<span>{{ words[:-1] | join(" ") }}</span> <span>{{ words[-1] }}</span>{% else %}<span>{{ cv.name }}</span>{% endif %}</h1>
+  <div>
+    <p class="headline">{% for part in cv.headline.split(" · ") %}<span>{{ part }}</span> {% endfor %}</p>
+    <address>
+      <p class="contact" data-fit="email"><a href="mailto:{{ cv.contact.email }}">{{ cv.contact.email }}</a></p>
+{% if cv.contact.website %}
+      <p class="contact" data-fit="website"><a href="https://{{ cv.contact.website }}">{{ cv.contact.website }}</a></p>
+{% endif %}
+{% if cv.contact.github %}
+      <p class="contact" data-fit="github"><a href="https://{{ cv.contact.github }}">{{ cv.contact.github }}</a></p>
+{% endif %}
+    </address>
+  </div>
+</header>
+{% if cv.summary %}
+<p class="profile">{{ cv.summary }}</p>
+{% endif %}
+{% if cv.experience or cv.education %}
+
+<main data-fit="main column">
+  <h2>{% if cv.experience and cv.education %}{{ cv.headings.experience }} &amp; {{ cv.headings.education }}{% elif cv.experience %}{{ cv.headings.experience }}{% else %}{{ cv.headings.education }}{% endif %}</h2>
+{% for role in cv.experience %}
+  <section class="entry{% if not role.highlights %} quiet{% endif %}">
+    <span class="year">{{ role.start[-4:] }}</span>
+    <div>
+      <div class="title"><h3>{{ role.title }}{% if role.company %} <span class="org">{{ "—" if role.highlights else "·" }} {{ role.company }}</span>{% endif %}</h3><span class="dates" data-fit="dates">{{ role.start }} – {{ role.end }}</span></div>
+{% if role.highlights %}
+      <ul>
+{% for highlight in role.highlights %}
+        <li>{{ highlight }}</li>
+{% endfor %}
+      </ul>
+{% endif %}
+    </div>
+  </section>
+{% endfor %}
+{% for school in cv.education %}
+  <section class="entry quiet">
+    <span class="year">{{ school.start or school.end or "" }}</span>
+    <div class="title"><h3>{{ school.qualification }} <span class="org">· {{ school.school }}</span></h3>{% if school.start or school.end %}<span class="dates">{{ [school.start, school.end] | select | join(" – ") }}</span>{% endif %}</div>
+  </section>
+{% endfor %}
+</main>
+{% endif %}
+{% set side = cv.strengths or cv.skills or cv.side_projects or cv.talks %}
+{% if cv.projects or side %}
+
+<div class="bottom">
+{% if cv.projects %}
+<section class="work" data-fit="main column">
+  <h2>{{ cv.headings.projects }}</h2>
+{% for project in cv.projects %}
+  <p class="item" data-fit="project stack"><b>{{ linked(project) }}</b>{{ project.description }}{% if project.stack %}<span class="stack">{{ project.stack | join(" · ") }}</span>{% endif %}</p>
+{% endfor %}
+</section>
+{% endif %}
+{% if side %}
+<aside data-fit="sidebar">
+{% if cv.strengths or cv.skills %}
+  <div class="column">
+{% if cv.strengths %}
+    <h2>{{ cv.headings.strengths }}</h2>
+    <ul class="plain">
+{% for strength in cv.strengths %}
+      <li>{{ strength }}</li>
+{% endfor %}
+    </ul>
+{% endif %}
+{% if cv.skills %}
+    <h2>{{ cv.headings.skills }}</h2>
+{% for label, items in cv.skills.items() %}
+    <p class="item"><strong>{{ label }}:</strong> {{ items | join(", ") }}</p>
+{% endfor %}
+{% endif %}
+  </div>
+{% endif %}
+{% if cv.side_projects or cv.talks %}
+  <div class="column">
+{% if cv.side_projects %}
+    <h2>{{ cv.headings.side_projects }}</h2>
+{% for project in cv.side_projects %}
+    <p class="item"><b>{{ linked(project) }}</b>{{ project.description }}{% if project.stack %}<span class="stack">{{ project.stack | join(" · ") }}</span>{% endif %}</p>
+{% endfor %}
+{% endif %}
+{% if cv.talks %}
+    <h2>{{ cv.headings.talks }}</h2>
+{% for talk in cv.talks %}
+    <p class="item"><b>{{ talk.name }}</b>{{ talk.description or "" }}</p>
+{% endfor %}
+{% endif %}
+  </div>
+{% endif %}
+</aside>
+{% endif %}
+</div>
+{% endif %}
+
+</body>
+</html>
