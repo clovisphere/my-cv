@@ -58,6 +58,7 @@ EVERY_FIELD = {
     "name": "Quinn Fieldwright",
     "headline": "Headline harrier",
     "summary": "Summary sparrow.",
+    "tagline": "Tagline toucan.",
     "contact": {"email": "quinn@example.test", "website": "quinn.example", "github": "github.example/quinn"},
     "experience": [
         {
@@ -178,6 +179,8 @@ def test_no_text_is_dropped(request, source):
                 found = value.rstrip("/") in links[output]
             elif path == ("headings", "contact"):
                 continue  # contacts sit in the page header and under the name in Markdown, with no heading
+            elif path == ("tagline",):
+                continue  # only the bento design shows it
             else:
                 found = shown[output].count(squash(value)) >= times[squash(value)]
             if not found:
@@ -468,8 +471,8 @@ def test_ats_copy_drops_no_text(tmp_path):
     for path, value in text_values(EVERY_FIELD):
         if path[-1] == "url":
             found = value.rstrip("/") in pdf_links(built)
-        elif path == ("headings", "contact"):
-            continue  # contacts sit under the name, with no heading
+        elif path in [("headings", "contact"), ("tagline",)]:
+            continue  # contacts sit under the name, with no heading; only the bento design shows the tagline
         else:
             found = squash(value) in shown
         if not found:

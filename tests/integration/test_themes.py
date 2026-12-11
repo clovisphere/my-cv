@@ -57,6 +57,8 @@ def test_no_text_is_dropped(theme, tmp_path):
     for path, value in text_values(EVERY_FIELD):
         if path == ("headings", "contact"):
             continue  # contacts sit in the header, with no heading
+        if path == ("tagline",) and theme != "bento":
+            continue
         if path[-1] == "url":
             found = value.rstrip("/") in pdf_links(built)
         else:
