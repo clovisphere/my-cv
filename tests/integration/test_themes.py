@@ -109,3 +109,12 @@ def test_overflow_names_area(theme, tmp_path, extra, area):
     with pytest.raises(CVError, match=area):
         build(write(tmp_path / "cv.yaml", {**MINIMAL, **extra}), themes=(theme,))
     assert sorted(p.name for p in tmp_path.iterdir()) == ["cv.yaml"]
+
+
+@pytest.mark.parametrize("email", ["alex@example.test", "alexandra.papadopoulou@example.test"])
+def test_a_longer_name_wraps_instead_of_failing(theme, tmp_path, email):
+    extra = {"name": "Alexandra Papadopoulou", "contact": {"email": email}}
+    built = build(write(tmp_path / "cv.yaml", {**MINIMAL, **extra}), themes=(theme,))
+    text = squash(pdf_text(built))
+    assert squash("Alexandra Papadopoulou") in text
+    assert squash(email) in text
