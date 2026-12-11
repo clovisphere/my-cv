@@ -44,6 +44,8 @@
   .client b { color: var(--strong); }
   .stack { display: block; color: var(--muted); white-space: nowrap; }
 
+  .stack.side { white-space: normal; }
+
   .contact { white-space: nowrap; overflow: hidden; line-height: 1.7; }
   .plain { list-style: none; padding: 0; margin: 0; }
   .group { margin-top: 2.4mm; }
@@ -80,7 +82,7 @@
 
   <h2>{{ cv.headings.projects }}</h2>
 {% for project in cv.projects %}
-  <p class="client"><b>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</b>: {{ project.description }}{% if project.stack %}<span class="stack" data-fit="project stack">Technology: {{ project.stack | join(", ") }}</span>{% endif %}</p>
+  <p class="client"><b>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</b>: {{ project.description }}{% if project.stack %}<span class="stack" data-fit="project stack">{{ project.stack | join(" · ") }}</span>{% endif %}</p>
 {% endfor %}
 {% endif %}
 </main>
@@ -114,7 +116,7 @@
 
   <h2>{{ cv.headings.side_projects }}</h2>
 {% for project in cv.side_projects %}
-  <p class="group"><b>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</b>{{ project.description }}</p>
+  <p class="group"><b>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</b>{{ project.description }}{% if project.stack %}<span class="stack side">{{ project.stack | join(" · ") }}</span>{% endif %}</p>
 {% endfor %}
 {% endif %}
 {% if cv.talks %}

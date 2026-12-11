@@ -41,7 +41,7 @@ These content rules apply to `docs/cv.yaml`, not to other people's CVs.
 - The freelance role names no programming languages.
 - No Strengths section: Clovis's CV leaves `strengths` out (the tool still supports it for other CVs).
 - Skill lists and project stacks are Clovis's choices. Don't extend them from websites, repositories or anywhere else unless he asks you to.
-- Client work is undated, in this order: OneLynk, ChezaCash, Alice. Each has a grey "Technology" line. Alice is client work and also open source.
+- Client work is undated, in this order: ChezaCash, Alice, OneLynk. Each has a grey technology line. Alice is client work and also open source.
 - Leave out attendee counts, the Craft Silicon internship, jokes and emojis. (Emojis are welcome in the README, not in the CV.)
 
 ## Branches and releases

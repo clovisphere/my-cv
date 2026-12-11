@@ -40,6 +40,8 @@ contact:
 #   - name: Side project name
 #     url: https://example.com/side-project
 #     description: A line about it.
+#     stack:
+#       - Tool one
 
 # talks:
 #   - name: Event name

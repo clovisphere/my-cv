@@ -91,8 +91,18 @@ EVERY_FIELD = {
     "strengths": ["Strength swift", "Strength swallow"],
     "skills": {"Label lark": ["Skill skua", "Skill smew"], "Label linnet": ["Skill siskin", "Skill serin"]},
     "side_projects": [
-        {"name": "Side snipe", "url": "https://snipe.example", "description": "Note shrike."},
-        {"name": "Side scaup", "url": "https://scaup.example", "description": "Note nuthatch."},
+        {
+            "name": "Side snipe",
+            "url": "https://snipe.example",
+            "description": "Note shrike.",
+            "stack": ["Swan goose", "Smew duck"],
+        },
+        {
+            "name": "Side scaup",
+            "url": "https://scaup.example",
+            "description": "Note nuthatch.",
+            "stack": ["Sora", "Sanderling"],
+        },
     ],
     "talks": [
         {"name": "Talk tit", "description": "Workshop wren."},
@@ -315,7 +325,7 @@ def test_markdown_structure(every_field):
 def test_lists_and_years_are_joined(every_field):
     text = pdf_text(every_field)
     markdown = every_field.with_suffix(".md").read_text(encoding="utf-8")
-    for shown in ["Technology: Stork, Stilt", "Skill skua, Skill smew", "2001 – 2004"]:
+    for shown in ["Stork · Stilt", "Swan goose · Smew duck", "Skill skua, Skill smew", "2001 – 2004"]:
         assert shown in text, shown
         assert shown in markdown, shown
 
@@ -447,7 +457,7 @@ def test_ats_project_technology_starts_its_own_line(base_ats):
     rows = [row.casefold() for row in lines_of(base_ats)]
     for project in load(BASE).projects:
         if project.stack:
-            start = squash(f"Technology: {project.stack[0]}")
+            start = squash(project.stack[0])
             assert any(row.startswith(start) for row in rows), project.name
 
 
