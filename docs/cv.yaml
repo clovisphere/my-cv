@@ -4,9 +4,8 @@ name: Clovis Mugaruka
 headline: Software Engineer · Backend & Test Automation
 summary: >-
   Software Engineer with 10+ years of experience spanning backend engineering, quality automation, and
-  high-reliability payments platforms. Experienced in building backend systems, integrating payment services, and
-  eliminating manual toil through automation. Brings a product-first mindset to engineering, questioning why before
-  deciding how, and choosing technologies to fit the problem.
+  high-reliability payments platforms. Builds backend systems and payment integrations, and has used test automation
+  to cut regression testing time by 30%.
 
 contact:
   email: clovis.mugaruka@gmail.com
@@ -74,31 +73,25 @@ projects:
     url: https://onelynk.io
     description: A bulk SMS platform for contact management, campaign scheduling, and message delivery tracking.
     stack:
-      - Ruby
-      - Sinatra
-      - HTMX
-      - TypeScript
+      - "API: Ruby/Sinatra · Frontend: HTMX"
+      - CSS
       - JavaScript
-      - Node.js
-      - PostgreSQL
+      - "Node.js · Tests: k6"
   - name: ChezaCash
     url: https://chezacash.com
     description: Built Aurora and Astra, backend services responsible for handling M-Pesa deposits, withdrawals, and
       payment confirmations.
     stack:
-      - Ruby
-      - Sinatra
-      - Python
-      - Flask
+      - Ruby/Sinatra
+      - Python/Flask
       - PostgreSQL
-      - Docker
-      - Linux
-      - Git
+      - k6
   - name: Alice
     url: https://github.com/clovisphere/alice
     description: A Go service connecting KRA and M-Pesa to facilitate tax payments and record keeping.
     stack:
       - Go
+      - SQL
 
 skills:
   Languages:
@@ -124,10 +117,8 @@ skills:
     - GitLab CI/CD
     - Jenkins
   Databases:
-    - SQL
-    - PostgreSQL
-    - MySQL
-    - SQLite
+    - SQL (MySQL, PostgreSQL, SQLite)
+    - NoSQL (Mongo)
   Infrastructure & Tools:
     - Linux
     - Docker

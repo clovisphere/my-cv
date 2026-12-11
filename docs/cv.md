@@ -2,7 +2,7 @@
 
 Software Engineer · Backend & Test Automation
 
-Software Engineer with 10+ years of experience spanning backend engineering, quality automation, and high-reliability payments platforms. Experienced in building backend systems, integrating payment services, and eliminating manual toil through automation. Brings a product-first mindset to engineering, questioning why before deciding how, and choosing technologies to fit the problem.
+Software Engineer with 10+ years of experience spanning backend engineering, quality automation, and high-reliability payments platforms. Builds backend systems and payment integrations, and has used test automation to cut regression testing time by 30%.
 
 [clovis.mugaruka@gmail.com](mailto:clovis.mugaruka@gmail.com) · [www.clovisphere.com](https://www.clovisphere.com) · [github.com/clovisphere](https://github.com/clovisphere)
 
@@ -65,13 +65,13 @@ _Nov 2011 – Jan 2015_
 ## Relevant Projects
 
 **[OneLynk](https://onelynk.io)**: A bulk SMS platform for contact management, campaign scheduling, and message delivery tracking.  
-_Technology: Ruby, Sinatra, HTMX, TypeScript, JavaScript, Node.js, PostgreSQL_
+_Technology: API: Ruby/Sinatra · Frontend: HTMX, CSS, JavaScript, Node.js · Tests: k6_
 
 **[ChezaCash](https://chezacash.com)**: Built Aurora and Astra, backend services responsible for handling M-Pesa deposits, withdrawals, and payment confirmations.  
-_Technology: Ruby, Sinatra, Python, Flask, PostgreSQL, Docker, Linux, Git_
+_Technology: Ruby/Sinatra, Python/Flask, PostgreSQL, k6_
 
 **[Alice](https://github.com/clovisphere/alice)**: A Go service connecting KRA and M-Pesa to facilitate tax payments and record keeping.  
-_Technology: Go_
+_Technology: Go, SQL_
 
 ## Technical Skills
 
@@ -88,7 +88,7 @@ k6, Locust, Playwright, Selenium, JMeter, Spock
 GitHub Actions, GitLab CI/CD, Jenkins
 
 **Databases**  
-SQL, PostgreSQL, MySQL, SQLite
+SQL (MySQL, PostgreSQL, SQLite), NoSQL (Mongo)
 
 **Infrastructure & Tools**  
 Linux, Docker, Kubernetes, Git, Jira
